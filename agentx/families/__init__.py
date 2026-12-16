@@ -54,3 +54,10 @@ def default_registry() -> FamilyRegistry:
     for cls in DEFAULT_FAMILY_CLASSES:
         reg.register(cls())
     return reg
+
+
+def guarded_registry() -> "GuardedRegistry":
+    """السجل الافتراضي كاملاً مغلّفاً بقاطع الدائرة الحتمي (v1.1.0):
+    عزل العائلات المتعثرة بعد عتبة فشل متتالية، بلمس صفر للمحرك المقفل."""
+    from agentx.core.resilience import GuardedRegistry
+    return GuardedRegistry(default_registry())

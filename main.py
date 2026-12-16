@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AgentX entrypoint: python3 main.py [demo|families|rules|eval|selftest|integrations]."""
+"""AgentX entrypoint: python3 main.py [demo|families|rules|eval|selftest|integrations|fullcheck|health|guard]."""
 import os
 import sys
 

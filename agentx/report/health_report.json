@@ -1,0 +1,468 @@
+{
+ "agents": [
+  {
+   "agent": "code_review",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=13",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "مراجعة الكود الساكنة",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "data_analysis",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=18",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "تحليل البيانات الجدولية",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "doc_compare",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=13",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "مقارنة الوثائق والإعدادات",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "formula",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=23",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=3",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "التحقق من الصيغ",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "git",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=24",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=4",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "التحكم بالنسخ (Git)",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "graph",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=37",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=6",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "الرسوم البيانية",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "integrations",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=12",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "الربط بالبرامج",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "learning",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=15",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "التعلم عند عدم المعرفة",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "log_analysis",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=13",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "تحليل السجلات",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "multilang",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=12",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "تعدد اللغات (بشرية وبرمجية)",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "planning",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=15",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "ترتيب المشاريع والتخطيط",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "reporting",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=18",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "التقارير وخطط المراجعة والإصلاح",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "repository",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=14",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "المستودعات وترتيب المشاريع",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "reverse_engineering",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=14",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "الهندسة العكسية",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "scheduling",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=16",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "توزيع الأحمال والجدولة المتوازية",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "schema_copy",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=14",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "تحويل مخططات البيانات",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "search",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=13",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "البحث الشامل بسجل أدلة",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "terminal",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=32",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=3",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=2",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "الترمينال",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "text_metrics",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=14",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=1",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "المقاييس النصية",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  },
+  {
+   "agent": "threads",
+   "checks": {
+    "keywords_present": {
+     "detail": "keywords=28",
+     "ok": true
+    },
+    "rules_present": {
+     "detail": "rules=2",
+     "ok": true
+    },
+    "schemas_present": {
+     "detail": "schemas=2",
+     "ok": true
+    },
+    "title_present": {
+     "detail": "الخيوط والتزامن",
+     "ok": true
+    }
+   },
+   "status": "ok",
+   "version": "1.1.0"
+  }
+ ],
+ "agents_count": 20,
+ "overall": "ok",
+ "schema": "agentx-health/1",
+ "version": "1.1.0"
+}

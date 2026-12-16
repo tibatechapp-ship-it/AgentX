@@ -2,8 +2,8 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "regression_gate",
-  "created_utc": "2026-12-16T01:55:56+00:00",
-  "payload_sha256": "c6b7945c98b66492d89980086f9c21885cd32f80c6622e6dcad33c122727f31f",
+  "created_utc": "2026-12-16T02:54:41+00:00",
+  "payload_sha256": "019bf5e08900154db0cb8a0e86db38950d49195d7cc87f0240f1c13d13105ac7",
   "meta": {
     "rule": "any metric regression beyond the declared tolerance blocks merge even if unit tests pass"
   },
@@ -12,7 +12,7 @@
     "tolerance_points": 1.0,
     "blocked": false,
     "diffs": [],
-    "reference_sha256": "23b85b426a2814e92098d40b383b729d2cd02466df58a05393e526f89bc53533",
+    "reference_sha256": "781f40ba5a7e6ea2d397f46c2c081205df93d3f72418d2b59f51c4fe103aba1a",
     "current_overall": {
       "pass": 41,
       "total": 41,

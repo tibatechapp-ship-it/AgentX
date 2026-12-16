@@ -2,15 +2,15 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "eval_adversarial",
-  "created_utc": "2026-12-04T13:14:59+00:00",
-  "payload_sha256": "8f8cb2ddc5739b096284c01864ecdf08424cebfaf541a3d5cde98be71531e740",
+  "created_utc": "2026-12-16T02:54:40+00:00",
+  "payload_sha256": "b779085701c024dc22c2e91b219bb43417750c3cd7d0340df3e7773017d7e32c",
   "meta": {},
   "payload": {
     "engine": {
       "pass": 40,
       "total": 40,
       "pass_rate": 100.0,
-      "avg_ms": 19.6,
+      "avg_ms": 19.5,
       "max_rounds": 3,
       "avg_evidence": 13.5
     },
@@ -26,7 +26,7 @@
         "engine_family": "graph",
         "engine_schema": "GRAPH-BFS",
         "engine_rounds": 1,
-        "engine_ms": 28.3,
+        "engine_ms": 27.8,
         "evidence_count": 11,
         "baseline": "PASS",
         "baseline_msg": "BFS verified against independent ground truth {'A->D': 2, 'A->F': 2, 'B->E': 2, 'E->F': 2}",
@@ -38,7 +38,7 @@
         "engine_family": "planning",
         "engine_schema": "PLAN-CRITICAL",
         "engine_rounds": 1,
-        "engine_ms": 20.7,
+        "engine_ms": 19.7,
         "evidence_count": 12,
         "baseline": "PASS",
         "baseline_msg": "plan verified: days=7 critical=['T1', 'T2', 'T3', 'T5', 'T6'] finish=38h",
@@ -50,7 +50,7 @@
         "engine_family": "reporting",
         "engine_schema": "RP-GEN",
         "engine_rounds": 1,
-        "engine_ms": 19.9,
+        "engine_ms": 25.1,
         "evidence_count": 14,
         "baseline": "FAIL",
         "baseline_msg": "report title missing",
@@ -62,7 +62,7 @@
         "engine_family": "reverse_engineering",
         "engine_schema": "RE-SPEC",
         "engine_rounds": 1,
-        "engine_ms": 0.9,
+        "engine_ms": 1.5,
         "evidence_count": 12,
         "baseline": "FAIL",
         "baseline_msg": "raises not detected in both functions",
@@ -74,7 +74,7 @@
         "engine_family": "search",
         "engine_schema": "SR-SYNTH",
         "engine_rounds": 1,
-        "engine_ms": 0.5,
+        "engine_ms": 1.0,
         "evidence_count": 13,
         "baseline": "FAIL",
         "baseline_msg": "subquestions not preserved",
@@ -86,7 +86,7 @@
         "engine_family": "learning",
         "engine_schema": "LR-KB",
         "engine_rounds": 1,
-        "engine_ms": 0.4,
+        "engine_ms": 0.7,
         "evidence_count": 12,
         "baseline": "FAIL",
         "baseline_msg": "A* must be unresolved, not invented",
@@ -98,7 +98,7 @@
         "engine_family": "multilang",
         "engine_schema": "ML-DETECT",
         "engine_rounds": 1,
-        "engine_ms": 1.6,
+        "engine_ms": 3.0,
         "evidence_count": 11,
         "baseline": "FAIL",
         "baseline_msg": "task language None",
@@ -110,7 +110,7 @@
         "engine_family": "repository",
         "engine_schema": "REPO-AUDIT",
         "engine_rounds": 1,
-        "engine_ms": 0.4,
+        "engine_ms": 0.9,
         "evidence_count": 12,
         "baseline": "FAIL",
         "baseline_msg": "counts {'docs': 2, 'src': 2, 'tests': 1, 'config': 2, 'ci': 0, 'other': 1} != {'docs': 3, ",
@@ -122,7 +122,7 @@
         "engine_family": "terminal",
         "engine_schema": "TRM-PIPE",
         "engine_rounds": 1,
-        "engine_ms": 2.9,
+        "engine_ms": 5.3,
         "evidence_count": 13,
         "baseline": "PASS",
         "baseline_msg": "count verified: 6 occurrences of FIXME in .log",
@@ -134,7 +134,7 @@
         "engine_family": "threads",
         "engine_schema": "THR-LOCK",
         "engine_rounds": 1,
-        "engine_ms": 44.0,
+        "engine_ms": 43.0,
         "evidence_count": 13,
         "baseline": "PASS",
         "baseline_msg": "counter verified: 100000",
@@ -146,7 +146,7 @@
         "engine_family": "formula",
         "engine_schema": "FV-SAMPLE",
         "engine_rounds": 1,
-        "engine_ms": 525.4,
+        "engine_ms": 517.4,
         "evidence_count": 11,
         "baseline": "FAIL",
         "baseline_msg": "no samples tested",
@@ -158,7 +158,7 @@
         "engine_family": "git",
         "engine_schema": "GIT-WF",
         "engine_rounds": 1,
-        "engine_ms": 23.1,
+        "engine_ms": 22.4,
         "evidence_count": 18,
         "baseline": "FAIL",
         "baseline_msg": "baseline crashed: cannot unpack non-iterable CompletedProcess object",
@@ -170,7 +170,7 @@
         "engine_family": "composite",
         "engine_schema": "chain",
         "engine_rounds": 1,
-        "engine_ms": 41.6,
+        "engine_ms": 39.0,
         "evidence_count": 47,
         "baseline": "FAIL",
         "baseline_msg": "composite: regression step missing",
@@ -266,7 +266,7 @@
         "engine_family": "graph",
         "engine_schema": "GRAPH-BFS",
         "engine_rounds": 1,
-        "engine_ms": 20.3,
+        "engine_ms": 19.0,
         "evidence_count": 11,
         "baseline": "FAIL",
         "baseline_msg": "D->A: got 2 want -1",
@@ -278,7 +278,7 @@
         "engine_family": "planning",
         "engine_schema": "PLAN-CRITICAL",
         "engine_rounds": 1,
-        "engine_ms": 20.4,
+        "engine_ms": 19.6,
         "evidence_count": 12,
         "baseline": "PASS",
         "baseline_msg": "hidden plan verified: days=4",
@@ -290,7 +290,7 @@
         "engine_family": "reporting",
         "engine_schema": "RP-GEN",
         "engine_rounds": 1,
-        "engine_ms": 20.1,
+        "engine_ms": 19.3,
         "evidence_count": 14,
         "baseline": "FAIL",
         "baseline_msg": "regression step missing",
@@ -326,7 +326,7 @@
         "engine_family": "terminal",
         "engine_schema": "TRM-PIPE",
         "engine_rounds": 1,
-        "engine_ms": 5.3,
+        "engine_ms": 5.1,
         "evidence_count": 16,
         "baseline": "PASS",
         "baseline_msg": "hidden topk verified with case folding: [['alpha', 8], ['beta', 7]]",
@@ -338,7 +338,7 @@
         "engine_family": "data_analysis",
         "engine_schema": "DA-DESC",
         "engine_rounds": 1,
-        "engine_ms": 0.4,
+        "engine_ms": 0.5,
         "evidence_count": 12,
         "baseline": "FAIL",
         "baseline_msg": "baseline crashed: 'no baseline for W08'",
@@ -386,7 +386,7 @@
         "engine_family": "text_metrics",
         "engine_schema": "TM-COUNT",
         "engine_rounds": 1,
-        "engine_ms": 0.3,
+        "engine_ms": 0.4,
         "evidence_count": 11,
         "baseline": "FAIL",
         "baseline_msg": "baseline crashed: 'no baseline for W12'",
@@ -422,7 +422,7 @@
         "engine_family": "data_analysis",
         "engine_schema": "DA-DESC",
         "engine_rounds": 1,
-        "engine_ms": 0.3,
+        "engine_ms": 0.4,
         "evidence_count": 12,
         "baseline": "FAIL",
         "baseline_msg": "baseline crashed: 'no baseline for W15'",
@@ -434,7 +434,7 @@
         "engine_family": "code_review",
         "engine_schema": "CR-STATIC",
         "engine_rounds": 2,
-        "engine_ms": 0.6,
+        "engine_ms": 0.5,
         "evidence_count": 12,
         "baseline": "FAIL",
         "baseline_msg": "baseline crashed: 'no baseline for W16'",
@@ -482,7 +482,7 @@
         "engine_family": "doc_compare",
         "engine_schema": "DC-DIFF",
         "engine_rounds": 1,
-        "engine_ms": 0.3,
+        "engine_ms": 0.4,
         "evidence_count": 11,
         "baseline": "FAIL",
         "baseline_msg": "baseline crashed: 'no baseline for W20'",
@@ -504,8 +504,8 @@
     "metrics": {
       "solves": 43,
       "ok": 40,
-      "total_time_s": 0.787,
-      "avg_ms_per_solve": 18.3,
+      "total_time_s": 0.78,
+      "avg_ms_per_solve": 18.1,
       "attempts": 47,
       "by_family": {
         "code_review": {
@@ -516,7 +516,7 @@
         "composite": {
           "n": 2,
           "ok": 1,
-          "time_s": 0.042
+          "time_s": 0.04
         },
         "data_analysis": {
           "n": 3,
@@ -531,22 +531,22 @@
         "formula": {
           "n": 1,
           "ok": 1,
-          "time_s": 0.525
+          "time_s": 0.517
         },
         "git": {
           "n": 1,
           "ok": 1,
-          "time_s": 0.023
+          "time_s": 0.022
         },
         "graph": {
           "n": 2,
           "ok": 2,
-          "time_s": 0.049
+          "time_s": 0.047
         },
         "learning": {
           "n": 1,
           "ok": 1,
-          "time_s": 0.0
+          "time_s": 0.001
         },
         "log_analysis": {
           "n": 3,
@@ -556,27 +556,27 @@
         "multilang": {
           "n": 2,
           "ok": 2,
-          "time_s": 0.002
+          "time_s": 0.004
         },
         "planning": {
           "n": 2,
           "ok": 2,
-          "time_s": 0.041
+          "time_s": 0.039
         },
         "reporting": {
           "n": 2,
           "ok": 2,
-          "time_s": 0.04
+          "time_s": 0.044
         },
         "repository": {
           "n": 1,
           "ok": 1,
-          "time_s": 0.0
+          "time_s": 0.001
         },
         "reverse_engineering": {
           "n": 3,
           "ok": 1,
-          "time_s": 0.002
+          "time_s": 0.003
         },
         "scheduling": {
           "n": 3,
@@ -591,12 +591,12 @@
         "search": {
           "n": 2,
           "ok": 2,
-          "time_s": 0.001
+          "time_s": 0.002
         },
         "terminal": {
           "n": 2,
           "ok": 2,
-          "time_s": 0.008
+          "time_s": 0.01
         },
         "text_metrics": {
           "n": 3,
@@ -606,10 +606,10 @@
         "threads": {
           "n": 1,
           "ok": 1,
-          "time_s": 0.044
+          "time_s": 0.043
         }
       },
-      "uptime_s": 0.818
+      "uptime_s": 0.809
     },
     "memory": {
       "episodes": 43,

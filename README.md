@@ -4,9 +4,9 @@
 
 AgentX is a rule-based general-task agent engine: 20 registered capability families (planning, search, git, data analysis, code review, scheduling, log analysis, text metrics, ...), a fact ledger that forbids invented facts, a four-human-language goal layer (Arabic/English/French/Spanish), an optional LLM bridge, and a hybrid generate-then-verify path. Every answer carries its evidence chain; the unknown is declared `UNVERIFIED` — never fabricated.
 
-![tests](https://img.shields.io/badge/tests-99%2F99-green) ![security](https://img.shields.io/badge/security_checks-8%2F8-green) ![textual](https://img.shields.io/badge/new_textual_tasks-8%2F8-green) ![license](https://img.shields.io/badge/license-MIT-orange)
+![tests](https://img.shields.io/badge/tests-121%2F121-green) ![security](https://img.shields.io/badge/security_checks-8%2F8-green) ![resilience](https://img.shields.io/badge/resilience_checks-10%2F10-green) ![textual](https://img.shields.io/badge/new_textual_tasks-8%2F8-green) ![license](https://img.shields.io/badge/license-MIT-orange)
 
-## Measured results (v1.0.2 — every number reproducible from this repo)
+## Measured results (v1.1.0 — every number reproducible from this repo)
 
 | Metric | AgentX (rules) | Baseline (no rules) |
 |---|---|---|
@@ -15,25 +15,29 @@ AgentX is a rule-based general-task agent engine: 20 registered capability famil
 | Evidence chain per answer | **13.5 grounded facts** | none |
 | Unseen textual tasks (independent checker) | **8/8 (100%)** | — |
 | Security checks through the real engine path | **8/8** | — |
+| Resilience checks (circuit breaker + HMAC + health) | **10/10** | — |
 
 ## Quick start (Python ≥ 3.10, zero runtime dependencies)
 
 ```bash
 git clone https://github.com/tibatechapp-ship-it/AgentX.git
 cd AgentX
-python3 main.py selftest                 # 99 unit tests — OK
+python3 main.py selftest                 # 121 unit tests — OK
 python3 -m agentx.tests.run_textual      # 8/8 unseen textual tasks
 python3 agentx/tests/verify_security.py  # 8/8 security checks
+python3 agentx/tests/verify_resilience.py # 10/10 resilience checks (CB + HMAC + health)
 python3 main.py eval                     # adversarial eval → agentx/report/report.json
-bash scripts/ci.sh                       # full 12-stage CI gate
+python3 main.py health                   # deterministic health report → agentx-health/1
+python3 main.py guard                    # circuit-breaker transparency proof (20/20)
+bash scripts/ci.sh                       # full 14-stage CI gate
 ```
 
 ## Repository map
 
 | Path | What it is |
 |---|---|
-| `agentx/` | The engine: `core/` (contracts, context, shell guard), `families/` (20 capability families), `bridge.py` (optional LLM bridge), `observability.py` (trace) |
-| `agentx/tests/` | 99 unit tests + `problems.py` (40 adversarial problems) + `textual_problems.py` (unseen-text generalization suite) + `verify_security.py` |
+| `agentx/` | The engine: `core/` (contracts, context, shell guard, circuit breaker, HMAC channel, base agent), `families/` (20 capability families), `bridge.py` (optional LLM bridge), `observability.py` (trace) |
+| `agentx/tests/` | 121 unit tests + `problems.py` (40 adversarial problems) + `textual_problems.py` (unseen-text generalization suite) + `verify_security.py` + `verify_resilience.py` |
 | `agentx/report/` | Machine-readable reports (eval, trace JSONL `agentx-trace/1`) |
 | `almunafis/` | The duel harness (hand-written solvers, honest methodology, repeat wrapper) |
 | `pyproject.toml` | Packaging metadata (`agentx`, Python ≥ 3.10, zero deps) |
@@ -48,7 +52,7 @@ Phase 0 (done): community files, topics, public repo, v1.0.2 → Phase 1 (30d): 
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) — the green gate (99/99 tests, 8/8 textual, 8/8 security) must never regress. Security issues: please report privately, not as public issues.
+See [CONTRIBUTING.md](CONTRIBUTING.md) — the green gate (121/121 tests, 8/8 textual, 8/8 security, 10/10 resilience, 14-stage fullcheck) must never regress. Security issues: please report privately, not as public issues.
 
 ## License
 
@@ -70,13 +74,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) — the green gate (99/99 tests, 8/8 text
 | سلسلة الأدلة مع كل إجابة | **13.5 حقيقة مسندة/حل** | لا شيء |
 | فشل الخصم | — | اختراع تعريفات، ادعاء بلا تحقق، غياب خطط الإصلاح، أخطاء رسوم موجّهة |
 
-- الاختبارات: `python3 main.py selftest` → **99 اختبار وحدة OK** (محرّك + توسعة + هجين + بنشفارك).
+- الاختبارات: `python3 main.py selftest` → **121 اختبار وحدة OK** (محرّك + توسعة + هجين + بنشفارك + مرونة).
+- فحوص المرونة: `python3 agentx/tests/verify_resilience.py` → **10/10** (قاطع الدائرة + HMAC + الصحة الموحدة عبر المسارات الحقيقية).
 - التقييم الخصمي: `python3 main.py eval` → يكتب `agentx/report/report.json`.
 - جسر التوجيه: `python3 main.py bridgeeval` → **20/20 صياغة طبيعية موجهة صحيحاً** (معجم حتمي، ≥90% معيار القبول).
 - المسار الهجين: `python3 main.py hybrideval` → **15/15 مسألة إعادة صياغة (100%)** بمتوسط 2.2 مللي ثانية، معيار القبول ≥95%.
 - البنشفارك الموحد: `python3 main.py bench` → **41/41 وكل عائلة لها سطر معياري** (أنظر قسم المرحلة 2).
 - الأثر المكشوف: `python3 main.py trace` → `agentx/report/trace.jsonl` (صيغة `agentx-trace/1`).
-- بوابة CI الكاملة: `bash scripts/ci.sh` (أو `python3 main.py fullcheck`) — 12 مرحلة في عمليات معزولة، تفشل عند أي انحدار معياري فوق 1%.
+- بوابة CI الكاملة: `bash scripts/ci.sh` (أو `python3 main.py fullcheck`) — 14 مرحلة في عمليات معزولة، تفشل عند أي انحدار معياري فوق 1%.
 
 ## خريطة القدرات (20 عائلة مسجلة بمدقق مستقل)
 
@@ -134,7 +139,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) — the green gate (99/99 tests, 8/8 text
 
 - **`agentx/report/agent_card.json`** — البصمة الآلية: القدرات، السطور المعيارية، السلوك، الحدود (مخطط `agent-card/1`).
 - **`agentx/report/capabilities.json`** — سجل العائلات المولد من الكود آلياً (لا يدوي)؛ أي عائلة بلا سجل تُسقطها بوابة `gates`.
-- **`agentx/main.py`** — نقاط الدخول: `demo` (عرض سريع)، `bench`/`regression` (القياس والحماية)، `fullcheck` (بوابة الدمج الكاملة)، `selftest` (99 اختباراً).
+- **`agentx/main.py`** — نقاط الدخول: `demo` (عرض سريع)، `bench`/`regression` (القياس والحماية)، `health`/`guard` (الصحة والقاطع)، `fullcheck` (بوابة الدمج الكاملة 14 مرحلة)، `selftest` (121 اختباراً).
 - **مخطط التقارير `agentx-report/1`** — كل تقرير بغلاف موحد (إصدار + هاش SHA-256) قابل للتحقق آلياً.
 - **الحتمية** — تشغيلان نظيفان يعطيان نفس هاش النتائج (`determinism_report.json`)؛ النتائج قابلة لإعادة الإنتاج على أي جهاز بلا مفاتيح خارجية.
 
@@ -144,10 +149,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) — the green gate (99/99 tests, 8/8 text
 ./
 ├── main.py                  # demo|families|rules|eval|selftest|intent|gates|
 │                            # freeform|bench|freeze|regression|card|
-│                            # integrations|bridgeeval|hybrideval|trace|fullcheck
+│                            # integrations|bridgeeval|hybrideval|trace|fullcheck|
+│                            # health|guard
 ├── scripts/ci.sh            # بوابة CI (fullcheck في عمليات معزولة)
 ├── agentx/
-│   ├── core/                # المحرك المقفل + العقود + السياق الرباعي اللغة
+│   ├── core/                # المحرك المقفل + العقود + السياق + قاطع الدائرة + HMAC + BaseAgent
 │   ├── bridge.py            # ★ جسر النموذج الاختياري (يقترح لا يقرر)
 │   ├── hybrid.py            # ★ نمط المرحلتين: توليد ثم تحقق
 │   ├── benchmark.py         # ★ البنشفارك الموحد متعدد البيئات
@@ -158,7 +164,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) — the green gate (99/99 tests, 8/8 text
 │   ├── rules/base_rules.py  # قواعد الأساس (رباعية اللغة)
 │   ├── families/            # ★ نقطة التوسعة الوحيدة — 20 عائلة
 │   ├── tests/               # 40 مسألة تقييم + 15 هجينة + 20 صياغة جسر
-│   │                        # + 15 حرّة + 99 اختبار وحدة
+│   │                        # + 15 حرّة + 121 اختبار وحدة
 │   └── report/              # التقارير الخام (benchmark/reference/regression/
 │                            # agent_card/capabilities/determinism/trace…)
 └── REVIEW.md                # مراجعة ذاتية شاملة
@@ -176,7 +182,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) — the green gate (99/99 tests, 8/8 text
 
 ```bash
 python3 main.py demo          # مهام عربية وإنجليزية بمقاييس وذاكرة
-python3 main.py selftest      # 99 اختبار وحدة
+python3 main.py selftest      # 121 اختبار وحدة
 python3 main.py eval          # المحرك مقابل الخصم على 40 مسألة
 python3 main.py bridgeeval    # دقة توجيه 20 صياغة طبيعية
 python3 main.py hybrideval    # 15 مسألة هجينة توليد-ثم-تحقق
@@ -185,9 +191,22 @@ python3 main.py freeze        # تجميد اللقطة المرجعية (عند
 python3 main.py regression    # بوابة الانحدار 1% (تحجب الدمج عند التراجع)
 python3 main.py card          # بصمة الوكيل العلنية agent-card/1
 python3 main.py trace         # أثر agentx-trace/1 لكل حل
-python3 main.py fullcheck     # بوابة القبول الكاملة (12 مرحلة)
+python3 main.py health        # تقرير الصحة الحتمي agentx-health/1
+python3 main.py guard         # إثبات شفافية قاطع الدائرة (20/20)
+python3 main.py fullcheck     # بوابة القبول الكاملة (14 مرحلة)
 bash scripts/ci.sh            # نفس البوابة كسكربت CI
 ```
+
+## طبقات المرونة v1.1.0 (تنفيذ توصيات التقييم الهندسي الخارجي)
+
+| الطبقة | الملف | العقد الصارم |
+|---|---|---|
+| قاطع الدائرة الحتمي | `core/resilience.py` | عزل عائلة بعد 3 فشل تنفيذ متتالٍ، تهدئة عدّية (tick لكل solve — بلا ساعة حائط)، ثم محاولة واحدة في `half_open`؛ نجاحها يغلق وفشلها يعيد الفتح. `GuardedRegistry` يغلف أي سجل بلمس صفر للمحرك المقفل؛ `guard` يثبت الشفافية 20/20 |
+| سلامة الرسائل HMAC | `core/secure_channel.py` | مغلّف `agentx-secure-msg/1`: HMAC-SHA256 على تمثيل تعاقدي مرتب، مقارنة زمن ثابت، رفض الإعادة والقفز التسلسلي، مفتاح من البيئة فقط (≥32 بايت، لا يُطبع أبداً). السلامة لا السرية |
+| الوكيل الموحد والصحة | `core/base_agent.py` | `BaseAgent` يغلف أي عائلة بواجهة واحدة (قدرات/صحة)، وتقرير `agentx-health/1` حتمي مرتب قابل للهاش — مدخل وكلاء المنظومة القادمين |
+
+- التحقق عبر المسارات الحقيقية: `python3 agentx/tests/verify_resilience.py` → **10/10**.
+- خارطة التكاملات الخارجية والتنسيق متعدد الوكلاء (ما نُفّذ وما موثق كجسور اختيارية): [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ## حدود موثقة (بلا ادعاءات)
 
@@ -196,6 +215,9 @@ bash scripts/ci.sh            # نفس البوابة كسكربت CI
 - DSL يغطي العائلات التحويلية بعمليات مقفلة فقط؛ العائلات المعقدة تبقى ملفات بايثون.
 - مزود LLM في الجسر اختياري ومعزول؛ التقييمات المقاسة تستخدم المزود الاستدلالي الحتمي كي تبقى النتائج قابلة لإعادة الإنتاج.
 - كشف لغة الكود يغطي اللغات الثماني المدعومة؛ كشف لغة المهمة رباعي (عربي/إنجليزي/فرنسي/إسباني) ببصمات الكلمات الوظيفية والعلامات.
+- قاطع الدائرة عزل تشغيلي لا يميّز سبب الفشل: عدّاد متتالٍ لمخرجات المخطط الفاشلة فقط؛ الفشل المعنوي (عدم تطابق المدقق) ليس فشلاً تشغيلياً ولا يعاقب، والدمج `GuardedRegistry` اختياري غير مفعل افتراضياً.
+- HMAC في `secure_channel` سلامة لا سرية: لا تشفير ولا تبادل مفاتيح؛ المفتاح من بيئة المشغل ومسؤولية حفظه عليه، والقناة لا تسجل أي بيانات ولا تطبع المفتاح.
+- الصحة فحص بنية حتمي داخل العملية (قواعد/مخططات/كلمات مفتاحية/عنوان) — لا مراقبة شبكة ولا عدادات حية.
 
 ## قياس التعميم النصي (أُضيف بعد مراجعة خارجية v1.0.1)
 

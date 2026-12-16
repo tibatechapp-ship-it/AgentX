@@ -2,7 +2,7 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "determinism_gate",
-  "created_utc": "2026-12-04T13:14:59+00:00",
+  "created_utc": "2026-12-16T02:54:40+00:00",
   "payload_sha256": "b4c8a96745b6247f681b176cf43d6c17d6d7b030511c5e87f1e6bb1372c140c9",
   "meta": {
     "standard": "two clean subprocess runs (process-local fixtures reset), canonical comparison after volatile stripping"

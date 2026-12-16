@@ -2,8 +2,8 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "eval_freeform",
-  "created_utc": "2026-12-04T13:14:59+00:00",
-  "payload_sha256": "732379ad53012b0a29bc4960e9317a3f07ea2b1fcd4ec430ab80727e4759b7f9",
+  "created_utc": "2026-12-16T02:54:40+00:00",
+  "payload_sha256": "b53d91c9d3b359c01420937b8687f048b9d607ea33ba624e1d8f96153d588789",
   "meta": {},
   "payload": {
     "suite": "freeform_task5",
@@ -40,7 +40,7 @@
         "solved": true,
         "family_used": "data_analysis",
         "evidence": 12,
-        "ms": 8.0,
+        "ms": 7.9,
         "msg": "F01 verified"
       },
       {
@@ -54,7 +54,7 @@
         "solved": true,
         "family_used": "data_analysis",
         "evidence": 12,
-        "ms": 0.4,
+        "ms": 0.3,
         "msg": "F02 verified"
       },
       {
@@ -82,7 +82,7 @@
         "solved": true,
         "family_used": "code_review",
         "evidence": 11,
-        "ms": 0.4,
+        "ms": 0.3,
         "msg": "F04 verified"
       },
       {
@@ -236,7 +236,7 @@
         "solved": true,
         "family_used": "reporting",
         "evidence": 11,
-        "ms": 21.3,
+        "ms": 19.8,
         "msg": "F15 verified"
       },
       {

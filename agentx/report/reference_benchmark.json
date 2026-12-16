@@ -2,8 +2,8 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "benchmark_reference",
-  "created_utc": "2026-12-16T01:55:56+00:00",
-  "payload_sha256": "679787853ae22b0c1c32a07d64ef3fe22de97920a0f945c3222bc2496e6f7101",
+  "created_utc": "2026-12-16T02:54:32+00:00",
+  "payload_sha256": "22c2234f4737a66d1eaece0820f23758261fd4a03cda72c7e13f6432fb4cdfe6",
   "meta": {
     "command": "python3 main.py freeze — يجب إعادة التجميد الصريح عند أي توسعة مقصودة للمعيار"
   },
@@ -122,6 +122,6 @@
       }
     },
     "families_with_line": 21,
-    "benchmark_sha256": "23b85b426a2814e92098d40b383b729d2cd02466df58a05393e526f89bc53533"
+    "benchmark_sha256": "781f40ba5a7e6ea2d397f46c2c081205df93d3f72418d2b59f51c4fe103aba1a"
   }
 }

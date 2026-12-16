@@ -1,5 +1,6 @@
 """AgentX CLI — demo / families / rules / eval / selftest / intent / gates /
-freeform / integrations / bridgeeval / hybrideval / trace / fullcheck."""
+freeform / integrations / bridgeeval / hybrideval / trace / fullcheck /
+health / guard."""
 from __future__ import annotations
 
 import sys
@@ -270,6 +271,15 @@ def mode_fullcheck() -> int:
                    and Path("agentx/report/agent_card.json").exists(),
                    "agent-card/1 public fingerprint"))
 
+    name, rc, out = stage("health", "health")
+    checks.append(("health_all_ok", rc == 0
+                   and Path("agentx/report/health_report.json").exists(),
+                   "agentx-health/1 — صحة كل العائلات"))
+
+    name, rc, out = stage("guard", "guard")
+    checks.append(("guard_no_regression", rc == 0,
+                   "قاطع الدائرة شفاف على كل المسائل الظاهرة"))
+
     from agentx.families import default_registry
     checks.append(("families_registered", len(default_registry().families)
                    >= 20, f"{len(default_registry().families)} families"))
@@ -314,6 +324,46 @@ def mode_integrations() -> int:
     return 0
 
 
+def mode_health() -> int:
+    """فحص صحة حتمي لكل العائلات المسجلة → تقرير JSON مرتب قابل للهاش."""
+    import json
+    from agentx.core.base_agent import HealthChecker, build_default_agents
+    checker = HealthChecker(build_default_agents())
+    rep = checker.run()
+    path = checker.write()
+    print(json.dumps(rep, ensure_ascii=False, indent=1, sort_keys=True))
+    print(f"health -> {path}")
+    return 0 if rep["overall"] == "ok" else 1
+
+
+def mode_guard() -> int:
+    """إثبات قاطع الدائرة: كل المسائل الظاهرة عبر GuardedRegistry تمر
+    والداائر كلها closed — عزل جاهز بلا انحدار سلوكي."""
+    import json
+    from agentx.core.engine import ReasoningEngine
+    from agentx.core.memory import MemorySystem
+    from agentx.families import guarded_registry
+    from agentx.tests.problems import visible_problems
+    eng = ReasoningEngine(registry=guarded_registry(),
+                          memory=MemorySystem())
+    passed, failed = 0, []
+    for p in visible_problems():
+        sol = eng.solve(p)
+        if sol.success:
+            passed += 1
+        else:
+            failed.append(p["id"])
+    snap = eng.registry.snapshot()
+    opens = [k for k, v in snap["circuits"].items()
+             if v["state"] != "closed"]
+    print(json.dumps({"passed": passed,
+                      "total": passed + len(failed),
+                      "failed": failed, "circuits_open": opens,
+                      "tick": snap["tick"]},
+                     ensure_ascii=False, indent=1))
+    return 0 if (not failed and not opens) else 1
+
+
 MODES = {"demo": mode_demo, "families": mode_families, "rules": mode_rules,
          "eval": mode_eval, "selftest": mode_selftest, "intent": mode_intent,
          "gates": mode_gates, "freeform": mode_freeform,
@@ -321,7 +371,8 @@ MODES = {"demo": mode_demo, "families": mode_families, "rules": mode_rules,
          "regression": mode_regression, "card": mode_card,
          "integrations": mode_integrations,
          "bridgeeval": mode_bridgeeval, "hybrideval": mode_hybrideval,
-         "trace": mode_trace, "fullcheck": mode_fullcheck}
+         "trace": mode_trace, "fullcheck": mode_fullcheck,
+         "health": mode_health, "guard": mode_guard}
 
 
 def main(argv=None) -> int:
@@ -331,7 +382,8 @@ def main(argv=None) -> int:
         print("AgentX — المحرك القواعدي متعدد اللغات ضد الهلوسة")
         print("الاستخدام: python3 main.py [demo|families|rules|eval|selftest|"
               "intent|gates|freeform|bench|freeze|regression|card|"
-              "integrations|bridgeeval|hybrideval|trace|fullcheck]")
+              "integrations|bridgeeval|hybrideval|trace|fullcheck|"
+              "health|guard]")
         return 0
     fn = MODES.get(mode)
     if fn is None:

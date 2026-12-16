@@ -2,7 +2,7 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "capabilities",
-  "created_utc": "2026-12-16T01:56:01+00:00",
+  "created_utc": "2026-12-16T02:54:41+00:00",
   "payload_sha256": "4285124ddd64d852d5ed429dff864a081462227704ff8827ae4fc1a56a2fffbe",
   "meta": {
     "generator": "agentx.capabilities.build_capabilities"
