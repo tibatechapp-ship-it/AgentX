@@ -1,3 +1,62 @@
+# AgentX — a deterministic, security-hardened general-task agent engine
+
+**No LLM required. No API keys. No hallucination. Reproducible results.**
+
+AgentX is a rule-based general-task agent engine: 20 registered capability families (planning, search, git, data analysis, code review, scheduling, log analysis, text metrics, ...), a fact ledger that forbids invented facts, a four-human-language goal layer (Arabic/English/French/Spanish), an optional LLM bridge, and a hybrid generate-then-verify path. Every answer carries its evidence chain; the unknown is declared `UNVERIFIED` — never fabricated.
+
+![tests](https://img.shields.io/badge/tests-99%2F99-green) ![security](https://img.shields.io/badge/security_checks-8%2F8-green) ![textual](https://img.shields.io/badge/new_textual_tasks-8%2F8-green) ![license](https://img.shields.io/badge/license-MIT-orange)
+
+## Measured results (v1.0.2 — every number reproducible from this repo)
+
+| Metric | AgentX (rules) | Baseline (no rules) |
+|---|---|---|
+| Adversarial eval, independent checker | **40/40 (100%)** | 6/40 (15%) |
+| Average solve time | **19.6 ms/task** | — |
+| Evidence chain per answer | **13.5 grounded facts** | none |
+| Unseen textual tasks (independent checker) | **8/8 (100%)** | — |
+| Security checks through the real engine path | **8/8** | — |
+
+## Quick start (Python ≥ 3.10, zero runtime dependencies)
+
+```bash
+git clone https://github.com/tibatechapp-ship-it/AgentX.git
+cd AgentX
+python3 main.py selftest                 # 99 unit tests — OK
+python3 -m agentx.tests.run_textual      # 8/8 unseen textual tasks
+python3 agentx/tests/verify_security.py  # 8/8 security checks
+python3 main.py eval                     # adversarial eval → agentx/report/report.json
+bash scripts/ci.sh                       # full 12-stage CI gate
+```
+
+## Repository map
+
+| Path | What it is |
+|---|---|
+| `agentx/` | The engine: `core/` (contracts, context, shell guard), `families/` (20 capability families), `bridge.py` (optional LLM bridge), `observability.py` (trace) |
+| `agentx/tests/` | 99 unit tests + `problems.py` (40 adversarial problems) + `textual_problems.py` (unseen-text generalization suite) + `verify_security.py` |
+| `agentx/report/` | Machine-readable reports (eval, trace JSONL `agentx-trace/1`) |
+| `almunafis/` | The duel harness (hand-written solvers, honest methodology, repeat wrapper) |
+| `pyproject.toml` | Packaging metadata (`agentx`, Python ≥ 3.10, zero deps) |
+
+## Why deterministic?
+
+LLM agent frameworks (OpenHands, AutoGen, CrewAI, LangGraph) are probabilistic: same input, different output, no replay. AgentX occupies the near-empty quadrant of **deterministic AND general**: same input → same answer, same evidence, same timing distribution — which makes it CI-friendly, audit-friendly, security-friendly and cost-zero. The optional LLM bridge widens coverage without ever letting a model invent a fact: the fact ledger gate stays in charge.
+
+## Roadmap
+
+Phase 0 (done): community files, topics, public repo, v1.0.2 → Phase 1 (30d): PyPI package, English docs site, public benchmark board → Phase 2 (60d): Show HN / Product Hunt launch, awesome-list PRs → Phase 3 (180d): Hugging Face Space, optional LLM bridge GA, monthly release cadence. KPIs are declared in `REVIEW.md` — everything measured, nothing claimed.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) — the green gate (99/99 tests, 8/8 textual, 8/8 security) must never regress. Security issues: please report privately, not as public issues.
+
+## License
+
+[MIT](LICENSE) — free for commercial and private use.
+
+## Full documentation in Arabic — التوثيق العربي الكامل
+
+---
 # AgentX — وكيل قواعدي، بأربع لغات بشرية، ضد الهلوسة
 
 نسخة مطوَّرة من فلسفة MiniGen (المحرك المقفل + سجل العائلات كنقطة توسعة وحيدة) مع **تفكير بلا هلوسة، بحث شامل مسند، تخطيط وجدولة، تقارير وإصلاح أخطاء، هندسة عكسية، تعلم عند عدم المعرفة، أربع لغات بشرية وثمان لغات برمجية، مستودعات وتكاملات، جسر نموذج لغوي اختياري، مسار هجين توليد-ثم-تحقق، أثر تشغيلي مكشوف، وDSL لتعريف العائلات بالمواصفة.**
