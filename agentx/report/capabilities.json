@@ -1,0 +1,218 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "capabilities",
+  "created_utc": "2026-12-16T00:46:16+00:00",
+  "payload_sha256": "4285124ddd64d852d5ed429dff864a081462227704ff8827ae4fc1a56a2fffbe",
+  "meta": {
+    "generator": "agentx.capabilities.build_capabilities"
+  },
+  "payload": {
+    "schema": "agentx-capabilities/1",
+    "composition_root": "agentx.families.__init__.DEFAULT_FAMILY_CLASSES",
+    "families_count": 20,
+    "families": [
+      {
+        "name": "graph",
+        "title": "الرسوم البيانية",
+        "description": "Model entities + relations as G=(V,E); select algorithm by rules: BFS for unweighted shortest, Dijkstra for non-negative weights, Kahn for ordering, union-find/",
+        "keywords_count": 37,
+        "rules_count": 3,
+        "schemas_count": 6,
+        "module": "agentx.families.graph",
+        "source_sha256": "31e8c79d262babbca8e4128b23b5bf1d37d07bd6508b706aea9519c5a3e5842c"
+      },
+      {
+        "name": "threads",
+        "title": "الخيوط والتزامن",
+        "description": "Shared state + multiple executors -> mandatory synchronization: lock for counters, bounded queue with sentinel shutdown for producer-consumer, pool for independ",
+        "keywords_count": 28,
+        "rules_count": 2,
+        "schemas_count": 2,
+        "module": "agentx.families.threads",
+        "source_sha256": "580484b21befd3f0860a6c8fd3c426d83fa12c88a865ef132948d71e838b61fd"
+      },
+      {
+        "name": "formula",
+        "title": "التحقق من الصيغ",
+        "description": "Verify claims structurally + numerically (>=120 samples plus boundaries); simplify by canonical normalization; verify numeric contexts directly.",
+        "keywords_count": 23,
+        "rules_count": 3,
+        "schemas_count": 3,
+        "module": "agentx.families.formula_verification",
+        "source_sha256": "7705bd430af655a64d5458bf2344de199a32c430bed087cc6f316147df066ee8"
+      },
+      {
+        "name": "terminal",
+        "title": "الترمينال",
+        "description": "Terminal usage rules: decompose the goal into stages (scope -> extract -> normalize -> aggregate -> rank -> limit), map stages to commands, verify exit codes, f",
+        "keywords_count": 32,
+        "rules_count": 3,
+        "schemas_count": 2,
+        "module": "agentx.families.terminal",
+        "source_sha256": "c30638340ec7cc602d6bd7167827db3a73d9e958e8dbab158fb60e5fbc8c509f"
+      },
+      {
+        "name": "git",
+        "title": "التحكم بالنسخ (Git)",
+        "description": "Git workflow rules: atomic commits on a branch, merge back (optionally --no-ff), resolve conflicts three-way (theirs/ours) per instruction, verify via log + sta",
+        "keywords_count": 24,
+        "rules_count": 4,
+        "schemas_count": 1,
+        "module": "agentx.families.git",
+        "source_sha256": "b8c7078a0577a1a2a40d3cd0d78808c92a1aef2f3030b46bab50409c54503275"
+      },
+      {
+        "name": "planning",
+        "title": "ترتيب المشاريع والتخطيط",
+        "description": "Project planning: decompose into a dependency DAG, schedule earliest starts, find the critical path and duration; deterministic tie-breaks; CYCLE is declared, n",
+        "keywords_count": 15,
+        "rules_count": 3,
+        "schemas_count": 1,
+        "module": "agentx.families.planning",
+        "source_sha256": "d0992bc04245377f7c80387ea397b037da035861345059d92e66bc42defbeb59"
+      },
+      {
+        "name": "reporting",
+        "title": "التقارير وخطط المراجعة والإصلاح",
+        "description": "تحويل نتائج الفحص إلى تقرير مرتب حسب الخطورة مع خطة مراجعة أخطاء قابلة للتنفيذ، وكل خطوة إصلاح تُختَم باختبار انحدار وإعادة تشغيل.",
+        "keywords_count": 18,
+        "rules_count": 3,
+        "schemas_count": 1,
+        "module": "agentx.families.reporting",
+        "source_sha256": "c304576f80b9f41fab2ebc344e421eb1f6678c0c84c174253c0a471855bff094"
+      },
+      {
+        "name": "reverse_engineering",
+        "title": "الهندسة العكسية",
+        "description": "استخراج مواصفة سلوكية من كود مجهول ساكناً: بنية الدوال وتدفق الاستدعاءات وقواعد التحقق — المواصفة قبل أي تعديل، والكود المجهول لا يُنفَّذ أبداً.",
+        "keywords_count": 14,
+        "rules_count": 3,
+        "schemas_count": 1,
+        "module": "agentx.families.reverse_engineering",
+        "source_sha256": "d4ddfe53ab4677a789c9d45a7d1a51bb52c4d671ff3db4ec84341295de351beb"
+      },
+      {
+        "name": "search",
+        "title": "البحث الشامل بسجل أدلة",
+        "description": "بحث منهجي: تفكيك السؤال إلى أسئلة فرعية، فحص كل مصدر لكل سؤال، استخراج أدلة اقتباس حرفي مع معرف المصدر، وإعلان الأسئلة بلا دليل صراحة بدل اختراع إجابة.",
+        "keywords_count": 13,
+        "rules_count": 3,
+        "schemas_count": 1,
+        "module": "agentx.families.search",
+        "source_sha256": "25d489ecf025e8358556dae4a624416677f747e6c2bed0c486d03a8d376dd8f0"
+      },
+      {
+        "name": "learning",
+        "title": "التعلم عند عدم المعرفة",
+        "description": "حين يظهر مفهوم لا يعرفه: يبحث في قاعدة المعرفة المتاحة، يبني درساً (تعريف + مثال + خطوة تحقق) من المصدر كما هو، يخزنه في الذاكرة، ويضع خطة دراسة؛ المجهول الغائب",
+        "keywords_count": 15,
+        "rules_count": 3,
+        "schemas_count": 1,
+        "module": "agentx.families.learning",
+        "source_sha256": "a36440f3d633222a0b01bd3cfc2661ca0d76273946fc9983109d2003b9ca5513"
+      },
+      {
+        "name": "multilang",
+        "title": "تعدد اللغات (بشرية وبرمجية)",
+        "description": "يكشف لغة المهمة ولغة كل مقطع كود بالبصمات النحوية، ويطبّع الأهداف عبر جدول ثنائي اللغة — المهمة بالعربية أو الإنجليزية تعطي نفس الأهداف الكانونية ونفس مسار الحل",
+        "keywords_count": 12,
+        "rules_count": 2,
+        "schemas_count": 1,
+        "module": "agentx.families.multilang",
+        "source_sha256": "57e6dbafb425a2c2ce87df5052a3d7b578700f98071d2112e3bd9a9e2255ecef"
+      },
+      {
+        "name": "repository",
+        "title": "المستودعات وترتيب المشاريع",
+        "description": "تدقيق هيكل المستودع من شجرة الملفات: تصنيف، كشف الناقص (README/اختبارات/رخصة/CI)، وهيكل مرتب مقترح — بجانب عمليات git في عائلة git المنفصلة.",
+        "keywords_count": 14,
+        "rules_count": 3,
+        "schemas_count": 1,
+        "module": "agentx.families.repository",
+        "source_sha256": "3b9a63a35cfec97b7fc4c2ec50da16b701c8eeec17d69df42f202d3b706ce9af"
+      },
+      {
+        "name": "integrations",
+        "title": "الربط بالبرامج",
+        "description": "موائمات موحدة لأدوات خارجية (GitHub/Vercel/Canva/Docker/Make): فحص توفر فعلي، خطة أوامر بكل خطوة ولماذا، وتنفيذ عند التوفر فقط — وإلا خطة جاهزة بلا ادعاء نجاح.",
+        "keywords_count": 12,
+        "rules_count": 2,
+        "schemas_count": 1,
+        "module": "agentx.families.integrations",
+        "source_sha256": "0807bed5ba3d6f4fde886808c5064017d250e2e04ed656f1c03e88cb6e3bdf52"
+      },
+      {
+        "name": "data_analysis",
+        "title": "تحليل البيانات الجدولية",
+        "description": "Tabular descriptive statistics: per-column numeric summaries (count/mean/min/max, rounded to 2 decimals) and categorical summaries (unique/top value); fully det",
+        "keywords_count": 18,
+        "rules_count": 3,
+        "schemas_count": 1,
+        "module": "agentx.families.data_analysis",
+        "source_sha256": "ed26f66c8fab8bcc4aa15b32ebba43d85e2ae46fa989df4ff36f54199ed2956d"
+      },
+      {
+        "name": "code_review",
+        "title": "مراجعة الكود الساكنة",
+        "description": "Static Python review with an executable checklist (print calls, mutable defaults, bare except, TODO/FIXME comments, long lines); findings carry check/line/detai",
+        "keywords_count": 13,
+        "rules_count": 2,
+        "schemas_count": 1,
+        "module": "agentx.families.code_review",
+        "source_sha256": "e81e36370f9e28cd25fe5f73187305f93df8d813dc4835c9827d620563952fd7"
+      },
+      {
+        "name": "scheduling",
+        "title": "توزيع الأحمال والجدولة المتوازية",
+        "description": "Independent-task workload balancing across N workers: deterministic LPT (heaviest first, id tie-break, least-loaded worker with lowest-index tie-break); returns",
+        "keywords_count": 16,
+        "rules_count": 2,
+        "schemas_count": 1,
+        "module": "agentx.families.scheduling",
+        "source_sha256": "9a1dcc599f3f4351af9e8d4d4febf0a63f7aa47ab69524896081f726b83a0562"
+      },
+      {
+        "name": "log_analysis",
+        "title": "تحليل السجلات",
+        "description": "Deterministic log parsing for the documented format 'LEVEL component message': counts per level and per component, verbatim error list, busiest component (alpha",
+        "keywords_count": 13,
+        "rules_count": 2,
+        "schemas_count": 1,
+        "module": "agentx.families.log_analysis",
+        "source_sha256": "14ff51d843cb73f5a7c5b1ded497508cab86d70fb53461f37d4e851019663688"
+      },
+      {
+        "name": "text_metrics",
+        "title": "المقاييس النصية",
+        "description": "Deterministic text metrics with pinned definitions: words = \\w+ matches, sentences = segments ending in . ! ? ؟, chars = non-whitespace, avg word length rounded",
+        "keywords_count": 14,
+        "rules_count": 2,
+        "schemas_count": 1,
+        "module": "agentx.families.text_metrics",
+        "source_sha256": "05b93e863ff514859df204b81ae58c72a5ea75e4833698d96b12e5b27418f38f"
+      },
+      {
+        "name": "doc_compare",
+        "title": "مقارنة الوثائق والإعدادات",
+        "description": "Deterministic comparison of two key/value documents: added (in B only), removed (in A only), changed (both with different values after JSON-normalization); list",
+        "keywords_count": 13,
+        "rules_count": 2,
+        "schemas_count": 1,
+        "module": "agentx.families.doc_compare",
+        "source_sha256": "0f62ca751f29b88fc83054e026b1381c3d9392a9b50b27c4a271bcd5598af7f1"
+      },
+      {
+        "name": "schema_copy",
+        "title": "تحويل مخططات البيانات",
+        "description": "Deterministic schema transformation with declared rules: drop first, then rename, then type-map; field order preserved; fields without a rule pass through uncha",
+        "keywords_count": 14,
+        "rules_count": 2,
+        "schemas_count": 1,
+        "module": "agentx.families.schema_copy",
+        "source_sha256": "24f939262b9d4a38582d8a69fa6fe0947636757dabd881762af3da32fb1a96cd"
+      }
+    ],
+    "unregistered_family_modules": []
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "date": "2026-12-16 00:43:59",
+    "python": "3.12.16",
+    "platform": "x86_64",
+    "methodology": {
+      "bank": "13 مسألة، 71 اختبارًا (13 منها ضخم ببصمة sha256)",
+      "challenger_time": "تصنيف النص + الحل + التحقق الكامل لكل الاختبارات، واحد end-to-end",
+      "model_time": "من بدء التأليف (timestamp قبل كتابة الحلول) حتى اكتمال التحقق من جميع الإجابات",
+      "stress": "حل فقط (دون تحقق) × 100 للمنافِس؛ مقابل النموذج: زمن جولته الكاملة × 100"
+    }
+  },
+  "per_problem": {
+    "p01": {
+      "title": "مجموع عناصر المصفوفة",
+      "challenger": {
+        "id": "p01",
+        "classified": "array_sum",
+        "passed": 4,
+        "total": 4,
+        "solved": true
+      },
+      "model": {
+        "id": "p01",
+        "passed": 4,
+        "total": 4,
+        "solved": true
+      }
+    },
+    "p02": {
+      "title": "عدّ الأعداد الأولية",
+      "challenger": {
+        "id": "p02",
+        "classified": "primes_count",
+        "passed": 6,
+        "total": 6,
+        "solved": true
+      },
+      "model": {
+        "id": "p02",
+        "passed": 6,
+        "total": 6,
+        "solved": true
+      }
+    },
+    "p03": {
+      "title": "القاسم المشترك الأكبر",
+      "challenger": {
+        "id": "p03",
+        "classified": "gcd_array",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      },
+      "model": {
+        "id": "p03",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      }
+    },
+    "p04": {
+      "title": "أطول تتابع متزايد",
+      "challenger": {
+        "id": "p04",
+        "classified": "lis_len",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      },
+      "model": {
+        "id": "p04",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      }
+    },
+    "p05": {
+      "title": "زوج المجموع المستهدف",
+      "challenger": {
+        "id": "p05",
+        "classified": "two_sum",
+        "passed": 6,
+        "total": 6,
+        "solved": true
+      },
+      "model": {
+        "id": "p05",
+        "passed": 6,
+        "total": 6,
+        "solved": true
+      }
+    },
+    "p06": {
+      "title": "فحص المتلازمة",
+      "challenger": {
+        "id": "p06",
+        "classified": "is_palindrome",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      },
+      "model": {
+        "id": "p06",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      }
+    },
+    "p07": {
+      "title": "فيبوناتشي المودولي",
+      "challenger": {
+        "id": "p07",
+        "classified": "fib_mod",
+        "passed": 6,
+        "total": 6,
+        "solved": true
+      },
+      "model": {
+        "id": "p07",
+        "passed": 6,
+        "total": 6,
+        "solved": true
+      }
+    },
+    "p08": {
+      "title": "فرز تصاعدي",
+      "challenger": {
+        "id": "p08",
+        "classified": "sort_asc",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      },
+      "model": {
+        "id": "p08",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      }
+    },
+    "p09": {
+      "title": "توازن الأقواس",
+      "challenger": {
+        "id": "p09",
+        "classified": "is_balanced",
+        "passed": 7,
+        "total": 7,
+        "solved": true
+      },
+      "model": {
+        "id": "p09",
+        "passed": 7,
+        "total": 7,
+        "solved": true
+      }
+    },
+    "p10": {
+      "title": "أكبر مجموع متصل",
+      "challenger": {
+        "id": "p10",
+        "classified": "max_subarray",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      },
+      "model": {
+        "id": "p10",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      }
+    },
+    "p11": {
+      "title": "البحث الثنائي",
+      "challenger": {
+        "id": "p11",
+        "classified": "binary_search",
+        "passed": 7,
+        "total": 7,
+        "solved": true
+      },
+      "model": {
+        "id": "p11",
+        "passed": 7,
+        "total": 7,
+        "solved": true
+      }
+    },
+    "p12": {
+      "title": "القوة المودولية",
+      "challenger": {
+        "id": "p12",
+        "classified": "pow_mod",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      },
+      "model": {
+        "id": "p12",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      }
+    },
+    "r4_novel": {
+      "title": "أزواج القسمة (خارج مكتبة المنافِس)",
+      "challenger": {
+        "id": "r4_novel",
+        "classified": null,
+        "passed": 0,
+        "total": 5,
+        "solved": false
+      },
+      "model": {
+        "id": "r4_novel",
+        "passed": 5,
+        "total": 5,
+        "solved": true
+      }
+    }
+  },
+  "rounds": {
+    "r1_accuracy": {
+      "scope": "البنك القياسي المشترك",
+      "challenger": {
+        "tests_passed": 66,
+        "tests_total": 66,
+        "problems_solved": 12,
+        "percent": 100.0
+      },
+      "model": {
+        "tests_passed": 66,
+        "tests_total": 66,
+        "problems_solved": 12,
+        "percent": 100.0
+      },
+      "winner": "tie"
+    },
+    "r2_speed": {
+      "challenger_ms": 68.6,
+      "model": {
+        "authoring_s": 0.3,
+        "execution_ms": 83.3
+      },
+      "model_total_s": 0.3,
+      "speedup_x": 4.1,
+      "winner": "challenger"
+    },
+    "r3_stress": {
+      "repeats": 100,
+      "challenger_ms": 5968.5,
+      "model_equivalent_s": 28.0,
+      "winner": "challenger"
+    },
+    "r4_novelty": {
+      "statement": "في مصفوفة من الأعداد الصحيحة، احسب عدد الأزواج (i<j) التي يكون مجموع قيمتيها مقسومًا على K دون باقٍ.",
+      "challenger_solved": false,
+      "model_solved": true,
+      "winner": "model"
+    }
+  },
+  "score": {
+    "challenger": 2,
+    "model": 1,
+    "tie": 1
+  },
+  "adopted": true,
+  "verdict": "يُعتمد: فاز المنافِس في الأداء البرمجي الصرف (سرعة + إجهاد) دون خسارة في الدقة على البنك المشترك؛ تبقى المسائل الابتكارية للنموذج/الوكلاء."
+}

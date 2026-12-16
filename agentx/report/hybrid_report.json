@@ -1,0 +1,214 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "hybrid_eval",
+  "created_utc": "2026-12-04T13:14:59+00:00",
+  "payload_sha256": "6155f6091f92d02447d5cbe13865dfcac1097e8b382ed31d37f96c6e530182a3",
+  "meta": {},
+  "payload": {
+    "solver": "hybrid_two_stage",
+    "provider": "heuristic",
+    "pass": 15,
+    "total": 15,
+    "pass_rate": 100.0,
+    "avg_ms": 2.4,
+    "avg_evidence": 11.5,
+    "rows": [
+      {
+        "id": "H01",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "data_analysis"
+        ],
+        "family_used": "data_analysis",
+        "attempts": 1,
+        "evidence": 12,
+        "ms": 8.9,
+        "msg": "H01 hybrid data_analysis verified"
+      },
+      {
+        "id": "H02",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "data_analysis"
+        ],
+        "family_used": "data_analysis",
+        "attempts": 1,
+        "evidence": 12,
+        "ms": 0.4,
+        "msg": "H02 hybrid data_analysis verified"
+      },
+      {
+        "id": "H03",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "code_review"
+        ],
+        "family_used": "code_review",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.4,
+        "msg": "H03 hybrid code_review verified"
+      },
+      {
+        "id": "H04",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "code_review"
+        ],
+        "family_used": "code_review",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.4,
+        "msg": "H04 hybrid code_review verified"
+      },
+      {
+        "id": "H05",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "scheduling"
+        ],
+        "family_used": "scheduling",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "H05 hybrid scheduling verified"
+      },
+      {
+        "id": "H06",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "scheduling"
+        ],
+        "family_used": "scheduling",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "H06 hybrid scheduling verified"
+      },
+      {
+        "id": "H07",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "log_analysis"
+        ],
+        "family_used": "log_analysis",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 1.1,
+        "msg": "H07 hybrid log_analysis verified"
+      },
+      {
+        "id": "H08",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "log_analysis"
+        ],
+        "family_used": "log_analysis",
+        "attempts": 1,
+        "evidence": 14,
+        "ms": 0.3,
+        "msg": "H08 hybrid log_analysis verified"
+      },
+      {
+        "id": "H09",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "text_metrics"
+        ],
+        "family_used": "text_metrics",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "H09 hybrid text_metrics verified"
+      },
+      {
+        "id": "H10",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "text_metrics"
+        ],
+        "family_used": "text_metrics",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "H10 hybrid text_metrics verified"
+      },
+      {
+        "id": "H11",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "doc_compare"
+        ],
+        "family_used": "doc_compare",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "H11 hybrid doc_compare verified"
+      },
+      {
+        "id": "H12",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "doc_compare"
+        ],
+        "family_used": "doc_compare",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "H12 hybrid doc_compare verified"
+      },
+      {
+        "id": "H13",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "schema_copy"
+        ],
+        "family_used": "schema_copy",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "H13 hybrid schema_copy verified"
+      },
+      {
+        "id": "H14",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "schema_copy"
+        ],
+        "family_used": "schema_copy",
+        "attempts": 1,
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "H14 hybrid schema_copy verified"
+      },
+      {
+        "id": "H15",
+        "hybrid": "PASS",
+        "provider": "heuristic",
+        "candidates": [
+          "reporting"
+        ],
+        "family_used": "reporting",
+        "attempts": 1,
+        "evidence": 13,
+        "ms": 22.2,
+        "msg": "H15 hybrid reporting verified"
+      }
+    ]
+  }
+}

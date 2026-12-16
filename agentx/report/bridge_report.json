@@ -1,0 +1,158 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "bridge_eval",
+  "created_utc": "2026-12-16T00:46:16+00:00",
+  "payload_sha256": "797c51a3d7d8497c2be42d0626f0934cb05c019f84553f62d0d616886fe17631",
+  "meta": {},
+  "payload": {
+    "provider": "heuristic",
+    "total": 20,
+    "correct": 20,
+    "accuracy": 100.0,
+    "accept_min": 18,
+    "accepted": true,
+    "rows": [
+      {
+        "text": "احسب المؤشرات الوصفية لعمود الراتب من الجدول المرفق.",
+        "expected": "data_analysis",
+        "routed": "data_analysis",
+        "ok": true,
+        "score": 2.0
+      },
+      {
+        "text": "Build a statistical profile of the numbers table below.",
+        "expected": "data_analysis",
+        "routed": "data_analysis",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "دقق في المقتطف البرمجي التالي واذكر ملاحظاتك قبل التنفيذ.",
+        "expected": "code_review",
+        "routed": "code_review",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "Look over the code snippet and note anything questionable before runni",
+        "expected": "code_review",
+        "routed": "code_review",
+        "ok": true,
+        "score": 2.0
+      },
+      {
+        "text": "Hand out the tasks below across three machines, keeping loads even, an",
+        "expected": "scheduling",
+        "routed": "scheduling",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "قسّم العمل بين ثلاثة منفذين وأخبرني كم ساعة حتى انتهاء آخر مهمة.",
+        "expected": "scheduling",
+        "routed": "scheduling",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "دوّن ما جرى في ملف السجل المرفق: مستوياته وأخطاؤه.",
+        "expected": "log_analysis",
+        "routed": "log_analysis",
+        "ok": true,
+        "score": 2.0
+      },
+      {
+        "text": "Go through the events file below and summarize severity counts.",
+        "expected": "log_analysis",
+        "routed": "log_analysis",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "For the passage below, tell me the number of words and sentences.",
+        "expected": "text_metrics",
+        "routed": "text_metrics",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "الفقرة التالية تحتاج قياساً دقيقاً لأعداد الكلمات والجمل.",
+        "expected": "text_metrics",
+        "routed": "text_metrics",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "أوجه الاختلاف بين النسختين المرفقتين: ما تغير وما أضيف وما حذف؟",
+        "expected": "doc_compare",
+        "routed": "doc_compare",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "Spot the differences in the two configurations attached.",
+        "expected": "doc_compare",
+        "routed": "doc_compare",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "Restructure the fields below into the output contract: rename per mapp",
+        "expected": "schema_copy",
+        "routed": "schema_copy",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "أعد بناء الحقول حسب القواعد المرفقة مع الحفاظ على الترتيب.",
+        "expected": "schema_copy",
+        "routed": "schema_copy",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "أخطاء التشغيل الأخيرة تحتاج ترتيباً وخطة، رتبها حسب الخطورة مع خطوة تح",
+        "expected": "reporting",
+        "routed": "reporting",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "Find the shortest path distances between the nodes.",
+        "expected": "graph",
+        "routed": "graph",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "خطّط تنفيذ المشروع بالتبعيات واذكر المسار الحرج.",
+        "expected": "planning",
+        "routed": "planning",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "Which programming language is each snippet written in?",
+        "expected": "multilang",
+        "routed": "multilang",
+        "ok": true,
+        "score": 2.0
+      },
+      {
+        "text": "Four threads increment a shared counter; use mutual exclusion.",
+        "expected": "threads",
+        "routed": "threads",
+        "ok": true,
+        "score": 1.0
+      },
+      {
+        "text": "لا أعرف ما معنى هذا المصطلح، علمني من القاعدة المرفقة.",
+        "expected": "learning",
+        "routed": "learning",
+        "ok": true,
+        "score": 3.0
+      }
+    ]
+  }
+}

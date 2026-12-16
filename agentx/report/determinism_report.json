@@ -1,0 +1,20 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "determinism_gate",
+  "created_utc": "2026-12-04T13:14:59+00:00",
+  "payload_sha256": "b4c8a96745b6247f681b176cf43d6c17d6d7b030511c5e87f1e6bb1372c140c9",
+  "meta": {
+    "standard": "two clean subprocess runs (process-local fixtures reset), canonical comparison after volatile stripping"
+  },
+  "payload": {
+    "gate": "determinism",
+    "label": "eval_adversarial",
+    "runs": 2,
+    "mode": "subprocess_clean",
+    "matched": true,
+    "sha_run1": "ae2a2ad55895624b238b76fb4f47c200563085c50aba0653ed6ae0a5a35eadc5",
+    "sha_run2": "ae2a2ad55895624b238b76fb4f47c200563085c50aba0653ed6ae0a5a35eadc5",
+    "stage_failure": ""
+  }
+}

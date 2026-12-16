@@ -1,0 +1,16 @@
+# Python artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# نتائج تكرار المبارزة (أثر تشغيل، ليس مصدراً)
+almunafis/results_run*.json
+almunafis/duel_run*.log
+almunafis/my_clock_start

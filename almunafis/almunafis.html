@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المنافِس — المتحدّي البرمجي</title>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#101736; --card:#141d3f; --card2:#1a2550;
+  --ink:#e8ecff; --mut:#9aa6d1; --line:#2a3768;
+  --ch:#22c55e; --chbg:#0d3b24; --md:#60a5fa; --mdbg:#0f2c52;
+  --tie:#94a3b8; --gold:#fbbf24; --red:#f87171;
+  --rad:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:linear-gradient(160deg,var(--bg),var(--bg2) 60%,var(--bg));
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  line-height:1.75; font-size:clamp(15px,1.1vw,17px);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(14px,3vw,32px)}
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,32,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:10px clamp(14px,3vw,32px)}
+.logo{font-weight:800;font-size:clamp(18px,2.2vw,24px);letter-spacing:.5px}
+.logo .x{color:var(--gold)}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.82em;font-weight:700;border:1px solid var(--line);background:var(--card)}
+.chip.ok{color:var(--ch);border-color:#1d5c38;background:var(--chbg)}
+.chip.md{color:var(--md);border-color:#245089;background:var(--mdbg)}
+.chip.tie{color:var(--tie)}
+.chip.gold{color:var(--gold)}
+.spacer{flex:1}
+h1{font-size:clamp(26px,5.5vw,44px);margin:.2em 0;line-height:1.3}
+h2{font-size:clamp(20px,3vw,28px);margin:1.6em 0 .6em}
+h3{font-size:clamp(17px,2.2vw,20px);margin:1em 0 .4em}
+.sub{color:var(--mut);max-width:70ch}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(14px,2.5vw,26px);align-items:center;margin-top:clamp(10px,2vw,24px)}
+.hero .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:clamp(14px,2.5vw,24px)}
+.verdict{font-size:clamp(18px,2.6vw,24px);font-weight:800;color:var(--ch)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:clamp(17px,2.4vw,22px);color:var(--gold)}
+.stat span{color:var(--mut);font-size:.82em}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--rad);overflow:hidden;font-size:clamp(13px,1.05vw,16px)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--rad)}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--card2);color:var(--mut);font-weight:700}
+td.num,th.num{text-align:center;direction:ltr}
+tr:last-child td{border-bottom:none}
+.w-ch{color:var(--ch);font-weight:700}
+.w-md{color:var(--md);font-weight:700}
+.w-tie{color:var(--tie);font-weight:700}
+.arena{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:clamp(14px,2.5vw,24px)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+select,button,input{
+  font:inherit;color:var(--ink);background:var(--card2);
+  border:1px solid var(--line);border-radius:10px;padding:9px 14px;
+}
+select{max-width:100%}
+input{flex:1;min-width:120px;direction:ltr;text-align:left}
+button{cursor:pointer;font-weight:700;transition:.15s}
+button:hover{filter:brightness(1.15)}
+button.pri{background:#14532d;border-color:#1d7a43;color:#d7ffe8}
+button.warn{background:#1e3a8a;border-color:#2f5cc4;color:#dbeafe}
+button.ghost{background:transparent;color:var(--mut)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stmt{background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.field label{display:block;color:var(--mut);font-size:.85em;margin-bottom:4px}
+.field input{width:100%}
+.out{background:#0a0f24;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px;direction:ltr;text-align:left;font-family:Consolas,Menlo,monospace;font-size:.92em;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto}
+.out b{color:var(--ch)}
+.tline{display:flex;justify-content:space-between;gap:10px;padding:5px 8px;border-bottom:1px dashed var(--line);font-family:Consolas,Menlo,monospace}
+.tline:last-child{border-bottom:none}
+.pass{color:var(--ch);font-weight:700}
+.fail{color:var(--red);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:14px 16px}
+.mini h3{margin:.1em 0 .3em;color:var(--gold)}
+.mini p{margin:.3em 0;color:var(--mut);font-size:.92em}
+.note{background:#26210f;border:1px solid #6b5a1d;color:#fde68a;border-radius:12px;padding:10px 16px;margin-top:12px;font-size:.92em}
+code,pre{font-family:Consolas,Menlo,monospace;direction:ltr;text-align:left}
+pre.cmd{background:#0a0f24;border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-x:auto;font-size:.9em;margin:6px 0}
+footer{border-top:1px solid var(--line);margin-top:clamp(24px,5vw,48px);padding:18px 0 30px;color:var(--mut);font-size:.9em}
+a{color:var(--md)}
+@media (max-width:640px){
+  .hero{grid-template-columns:1fr}
+  th,td{padding:8px 10px}
+  .row{flex-direction:column;align-items:stretch}
+  .row button{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div class="hbar">
+  <div class="logo">المنافِس <span class="x">⚔</span></div>
+  <span class="chip gold">تطبيق مصغّر — محرك حل الخوارزميات</span>
+  <span class="spacer"></span>
+  <span class="chip ok" id="adoptChip">…</span>
+</div></header>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>تحديتُ النموذجَ في البرمجة…<br>وفزت بسرعة <span id="speedupHero" style="color:var(--gold)">…</span></h1>
+      <p class="sub">هذا التطبيق هو نفسه المتحدّي الذي بُني لينافس نموذج اللغة في مسائل الخوارزميات: يقرأ نص المسألة بالعربية، يصنّفها إلى خوارزمية من مكتبته، يحلها، ثم يتحقق من إجابته ضد بنك اختبارات مزدوج التحقق. النتائج أدناه ليست دعائية — هي مخرجات <code>results.json</code> من المنافسة الرسمية التي أجريت فعليًا.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="panel">
+      <div class="verdict" id="verdictTxt">…</div>
+      <p class="sub" id="verdictSub" style="font-size:.9em"></p>
+    </div>
+  </section>
+
+  <h2>لوحة المنافسة الرسمية</h2>
+  <p class="sub">أربع جولات على بنك من 13 مسألة و71 اختبارًا (13 اختبارًا ضخمًا تُقارن ببصمة SHA-256). زمن النموذج يُحسب من لحظة بدء تأليف الحلول حتى اكتمال التحقق — وزمن المنافِس تشغيل كامل من التكليف إلى الإجابة المُتحقَّق منها.</p>
+  <div class="tblwrap"><table id="roundsTbl">
+    <thead><tr><th>الجولة</th><th>المنافِس</th><th>النموذج</th><th>الفائز</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>النتيجة مسألةً بمسألة</h2>
+  <div class="tblwrap"><table id="perTbl">
+    <thead><tr><th>المسألة</th><th class="num">المنافِس</th><th class="num">النموذج</th><th>ملاحظة</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <h2>الحلّال الحي — جرّبه الآن</h2>
+  <p class="sub">هذا هو المحرك نفسه الذي نافس (منقول إلى JavaScript) ويعمل هنا داخل المتصفح: اختر مسألة، أدخل مدخلاتك أو اكتفِ بأمثلة الاختبارات، وشاهد الحل والتحقق وقياس الزمن لحظيًا.</p>
+  <div class="arena">
+    <div class="row">
+      <select id="probSel" style="flex:1;min-width:240px"></select>
+      <button class="pri" id="btnSolve">حلّ المدخلات</button>
+      <button class="warn" id="btnTests">شغّل كل الاختبارات</button>
+      <button class="ghost" id="btnStress">تكرار ×100</button>
+    </div>
+    <div class="stmt" id="stmtBox"></div>
+    <div class="fields" id="fields"></div>
+    <div id="out" class="out" hidden></div>
+    <div class="note" id="bigNote">الاختبارات الضخمة (مصفوفة 100,000 عنصر، N=10⁶، F(10⁷)، أسس حتى 10¹⁸…) تُنفَّذ عبر النسخة Python المرفقة — راجع أوامر التشغيل أدناه.</div>
+  </div>
+
+  <h2>منهجية المنافسة وحدود المنافِس</h2>
+  <div class="cards">
+    <div class="mini"><h3>الدقة (تعادل)</h3><p>على البنك القياسي المشترك: 66/66 لكل طرف. الحلول المرجعية بُنيت بتحقق مزدوج (تنفيذان مستقلان لكل خوارزمية قبل اعتماد الإجابات).</p></div>
+    <div class="mini"><h3>السرعة (فوز المنافِس)</h3><p>68.2 ms مقابل 133.3 s للنموذج (تأليف + إصلاح خطأين حقيقيين + تنفيذ). البرامج لا تفكّر — تنفّذ.</p></div>
+    <div class="mini"><h3>الإجهاد (فوز المنافِس)</h3><p>100 تكرار كامل للمنهج في 5.88 s وبنتائج مطابقة، بينما كل جولة للنموذج تعني حلقة استدلال كاملة من جديد.</p></div>
+    <div class="mini"><h3>الجِدّة (فوز النموذج)</h3><p>مسألة «أزواج القسمة على K» خارج المكتبة: المنافِس رفضها أمينًا، والنموذج حلّها 5/5. الابتكار يبقى للنموذج/الوكلاء.</p></div>
+  </div>
+  <div class="note">حدود صريحة: مكتبة المنافِس 12 خوارزمية، والتصنيف يطابق عبارات عربية مميزة في نص المسألة؛ تطابق قاعدتين معًا أو غيابهما معًا يعني رفضًا صريحًا بدل تخمين خاطئ. توسيعه = إضافة خوارزمية وعبارتها إلى <code>RULES</code>.</div>
+
+  <h2>إعادة التشغيل محليًا</h2>
+  <pre class="cmd">cd almunafis
+python3 challenger.py --selftest      # تحقق كامل للمنافِس: 66/66
+python3 run_duel.py                   # إعادة المنافسة الرسمية كاملة
+node test_engine_js.cjs               # إن توفر Node: فحص محرك JS</pre>
+
+  <footer>
+    <div>ملفات مرفقة: <code>almunafis.html</code> (هذا التطبيق) · <code>challenger.py</code> · <code>benchmark_data.json</code> · <code>results.json</code> · <code>run_duel.py</code> · <code>my_solutions.py</code> · <code>README.md</code></div>
+    <div style="margin-top:6px">بُني في بيئة معزولة — كل الأرقام في هذه الصفحة محسوبة ومتحقَّق عليها بالكود.</div>
+  </footer>
+</div>
+
+<script>
+/* المنافِس — محرك JavaScript (نقل مطابق لمحرك Python) يعمل في المتصفح وNode */
+(function (global) {
+  'use strict';
+  const MOD = 1000000007n;
+
+  function arraySum(arr) { let s = 0; for (const x of arr) s += x; return s; }
+
+  function primesCount(n) {
+    n = Number(n);
+    if (n < 2) return 0;
+    const s = new Uint8Array(n + 1).fill(1);
+    s[0] = 0; s[1] = 0;
+    for (let i = 2; i * i <= n; i++) if (s[i]) for (let j = i * i; j <= n; j += i) s[j] = 0;
+    let c = 0; for (let i = 2; i <= n; i++) if (s[i]) c++;
+    return c;
+  }
+
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a; }
+  function gcdArray(arr) { let g = arr[0]; for (let i = 1; i < arr.length; i++) g = gcd(g, arr[i]); return g; }
+
+  function lisLen(arr) {
+    const tails = [];
+    for (const x of arr) {
+      let lo = 0, hi = tails.length;
+      while (lo < hi) { const m = (lo + hi) >> 1; if (tails[m] < x) lo = m + 1; else hi = m; }
+      if (lo === tails.length) tails.push(x); else tails[lo] = x;
+    }
+    return tails.length;
+  }
+
+  function twoSum(arr, target) {
+    const seen = new Map();
+    for (let j = 0; j < arr.length; j++) {
+      const need = target - arr[j];
+      if (seen.has(need)) return [seen.get(need), j];
+      if (!seen.has(arr[j])) seen.set(arr[j], j);
+    }
+    return null;
+  }
+
+  function isPalindrome(s) {
+    const t = Array.from(s).filter(c => /\p{L}|\p{N}/u.test(c)).map(c => c.toLowerCase()).join('');
+    return t === Array.from(t).reverse().join('');
+  }
+
+  function fibPair(k) {
+    if (k === 0n) return [0n, 1n];
+    const [a, b] = fibPair(k >> 1n);
+    const c = (a * (((2n * b - a) % MOD + MOD) % MOD)) % MOD;
+    const d = (a * a + b * b) % MOD;
+    return (k & 1n) ? [d, (c + d) % MOD] : [c, d];
+  }
+  function fibMod(n) { return Number(fibPair(BigInt(n))[0]); }
+
+  function sortAsc(arr) { return Array.from(arr).sort((x, y) => x - y); }
+
+  function isBalanced(s) {
+    const m = { ')': '(', ']': '[', '}': '{' };
+    const st = [];
+    for (const c of s) {
+      if (c === '(' || c === '[' || c === '{') st.push(c);
+      else if (m[c] !== undefined) { if (st.length === 0 || st.pop() !== m[c]) return false; }
+    }
+    return st.length === 0;
+  }
+
+  function maxSubarray(arr) {
+    let best = arr[0], cur = arr[0];
+    for (let i = 1; i < arr.length; i++) { cur = Math.max(arr[i], cur + arr[i]); best = Math.max(best, cur); }
+    return best;
+  }
+
+  function binarySearch(arr, target) {
+    let lo = 0, hi = arr.length;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m] < target) lo = m + 1; else hi = m; }
+    return lo < arr.length && arr[lo] === target ? lo : -1;
+  }
+
+  function powMod(a, b) {
+    let r = 1n, base = BigInt(a) % MOD, e = BigInt(b);
+    while (e > 0n) { if (e & 1n) r = r * base % MOD; base = base * base % MOD; e >>= 1n; }
+    return Number(r);
+  }
+
+  const SOLVERS = {
+    array_sum: a => arraySum(a.arr),
+    primes_count: a => primesCount(a.n),
+    gcd_array: a => gcdArray(a.arr),
+    lis_len: a => lisLen(a.arr),
+    two_sum: a => twoSum(a.arr, Number(a.target)),
+    is_palindrome: a => isPalindrome(a.s),
+    fib_mod: a => fibMod(a.n),
+    sort_asc: a => sortAsc(a.arr),
+    is_balanced: a => isBalanced(a.s),
+    max_subarray: a => maxSubarray(a.arr),
+    binary_search: a => binarySearch(a.arr, Number(a.target)),
+    pow_mod: a => powMod(a.a, a.b),
+  };
+
+  const RULES = [
+    ["array_sum", ["مجموع عناصر المصفوفة"]],
+    ["primes_count", ["الأعداد الأولية"]],
+    ["gcd_array", ["القاسم المشترك الأكبر"]],
+    ["lis_len", ["أطول تتابع متزايد"]],
+    ["two_sum", ["زوج الفهارس", "الهدف"]],
+    ["is_palindrome", ["متلازمة"]],
+    ["fib_mod", ["فيبوناتشي"]],
+    ["sort_asc", ["رتب عناصر", "تصاعدي"]],
+    ["is_balanced", ["الأقواس", "متوازنة"]],
+    ["max_subarray", ["أكبر مجموع لتتابع متصل"]],
+    ["binary_search", ["البحث الثنائي"]],
+    ["pow_mod", ["mod", "^"]],
+  ];
+
+  function classify(statement) {
+    const st = String(statement).toLowerCase();
+    const matched = RULES.filter(([, ph]) => ph.every(p => st.includes(p.toLowerCase()))).map(([id]) => id);
+    return matched.length === 1 ? matched[0] : null;
+  }
+
+  function solveByStatement(statement, args) {
+    const pid = classify(statement);
+    if (pid === null) return { solved: false, reason: 'المسألة خارج مكتبة الخوارزميات المعرّفة' };
+    return { solved: true, rule: pid, answer: SOLVERS[pid](args) };
+  }
+
+  const api = {
+    SOLVERS, RULES, classify, solveByStatement,
+    solveById: (pid, args) => SOLVERS[pid](args),
+  };
+  global.AlMunafis = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+"use strict";
+const RESULTS = {"meta": {"date": "2026-12-03 00:25:38", "python": "3.12.16", "platform": "x86_64", "methodology": {"bank": "13 مسألة، 71 اختبارًا (13 منها ضخم ببصمة sha256)", "challenger_time": "تصنيف النص + الحل + التحقق الكامل لكل الاختبارات، واحد end-to-end", "model_time": "من بدء التأليف (timestamp قبل كتابة الحلول) حتى اكتمال التحقق من جميع الإجابات", "stress": "حل فقط (دون تحقق) × 100 للمنافِس؛ مقابل النموذج: زمن جولته الكاملة × 100"}}, "per_problem": {"p01": {"title": "مجموع عناصر المصفوفة", "challenger": {"id": "p01", "classified": "array_sum", "passed": 4, "total": 4, "solved": true}, "model": {"id": "p01", "passed": 4, "total": 4, "solved": true}}, "p02": {"title": "عدّ الأعداد الأولية", "challenger": {"id": "p02", "classified": "primes_count", "passed": 6, "total": 6, "solved": true}, "model": {"id": "p02", "passed": 6, "total": 6, "solved": true}}, "p03": {"title": "القاسم المشترك الأكبر", "challenger": {"id": "p03", "classified": "gcd_array", "passed": 5, "total": 5, "solved": true}, "model": {"id": "p03", "passed": 5, "total": 5, "solved": true}}, "p04": {"title": "أطول تتابع متزايد", "challenger": {"id": "p04", "classified": "lis_len", "passed": 5, "total": 5, "solved": true}, "model": {"id": "p04", "passed": 5, "total": 5, "solved": true}}, "p05": {"title": "زوج المجموع المستهدف", "challenger": {"id": "p05", "classified": "two_sum", "passed": 6, "total": 6, "solved": true}, "model": {"id": "p05", "passed": 6, "total": 6, "solved": true}}, "p06": {"title": "فحص المتلازمة", "challenger": {"id": "p06", "classified": "is_palindrome", "passed": 5, "total": 5, "solved": true}, "model": {"id": "p06", "passed": 5, "total": 5, "solved": true}}, "p07": {"title": "فيبوناتشي المودولي", "challenger": {"id": "p07", "classified": "fib_mod", "passed": 6, "total": 6, "solved": true}, "model": {"id": "p07", "passed": 6, "total": 6, "solved": true}}, "p08": {"title": "فرز تصاعدي", "challenger": {"id": "p08", "classified": "sort_asc", "passed": 5, "total": 5, "solved": true}, "model": {"id": "p08", "passed": 5, "total": 5, "solved": true}}, "p09": {"title": "توازن الأقواس", "challenger": {"id": "p09", "classified": "is_balanced", "passed": 7, "total": 7, "solved": true}, "model": {"id": "p09", "passed": 7, "total": 7, "solved": true}}, "p10": {"title": "أكبر مجموع متصل", "challenger": {"id": "p10", "classified": "max_subarray", "passed": 5, "total": 5, "solved": true}, "model": {"id": "p10", "passed": 5, "total": 5, "solved": true}}, "p11": {"title": "البحث الثنائي", "challenger": {"id": "p11", "classified": "binary_search", "passed": 7, "total": 7, "solved": true}, "model": {"id": "p11", "passed": 7, "total": 7, "solved": true}}, "p12": {"title": "القوة المودولية", "challenger": {"id": "p12", "classified": "pow_mod", "passed": 5, "total": 5, "solved": true}, "model": {"id": "p12", "passed": 5, "total": 5, "solved": true}}, "r4_novel": {"title": "أزواج القسمة (خارج مكتبة المنافِس)", "challenger": {"id": "r4_novel", "classified": null, "passed": 0, "total": 5, "solved": false}, "model": {"id": "r4_novel", "passed": 5, "total": 5, "solved": true}}}, "rounds": {"r1_accuracy": {"scope": "البنك القياسي المشترك", "challenger": {"tests_passed": 66, "tests_total": 66, "problems_solved": 12, "percent": 100.0}, "model": {"tests_passed": 66, "tests_total": 66, "problems_solved": 12, "percent": 100.0}, "winner": "tie"}, "r2_speed": {"challenger_ms": 68.2, "model": {"authoring_s": 133.3, "execution_ms": 82.7}, "model_total_s": 133.3, "speedup_x": 1954.6, "winner": "challenger"}, "r3_stress": {"repeats": 100, "challenger_ms": 5880.0, "model_equivalent_s": 13328.1, "winner": "challenger"}, "r4_novelty": {"statement": "في مصفوفة من الأعداد الصحيحة، احسب عدد الأزواج (i\u003cj) التي يكون مجموع قيمتيها مقسومًا على K دون باقٍ.", "challenger_solved": false, "model_solved": true, "winner": "model"}}, "score": {"challenger": 2, "model": 1, "tie": 1}, "adopted": true, "verdict": "يُعتمد: فاز المنافِس في الأداء البرمجي الصرف (سرعة + إجهاد) دون خسارة في الدقة على البنك المشترك؛ تبقى المسائل الابتكارية للنموذج/الوكلاء."};
+const BENCH = {"problems": [{"id": "p01", "title": "مجموع عناصر المصفوفة", "statement": "احسب مجموع عناصر المصفوفة المعطاة.", "inputs": [{"key": "arr", "label": "المصفوفة", "type": "array", "example": "1 2 3 -5 10"}], "tests": [{"name": "فارغة", "args": {"arr": []}, "big": false, "expect": 0}, {"name": "صغيرة", "args": {"arr": [1, 2, 3]}, "big": false, "expect": 6}, {"name": "سالب", "args": {"arr": [-5, 10, -2]}, "big": false, "expect": 3}], "big_count": 1}, {"id": "p02", "title": "عدّ الأعداد الأولية", "statement": "كم عدد الأعداد الأولية التي لا تتجاوز N؟", "inputs": [{"key": "n", "label": "N", "type": "int", "example": "100"}], "tests": [{"name": "N=1", "args": {"n": 1}, "big": false, "expect": 0}, {"name": "N=2", "args": {"n": 2}, "big": false, "expect": 1}, {"name": "N=10", "args": {"n": 10}, "big": false, "expect": 4}, {"name": "N=100", "args": {"n": 100}, "big": false, "expect": 25}, {"name": "N=10000", "args": {"n": 10000}, "big": false, "expect": 1229}], "big_count": 1}, {"id": "p03", "title": "القاسم المشترك الأكبر", "statement": "احسب القاسم المشترك الأكبر لجميع عناصر المصفوفة.", "inputs": [{"key": "arr", "label": "المصفوفة", "type": "array", "example": "12 18 24"}], "tests": [{"name": "متعددة", "args": {"arr": [12, 18, 24]}, "big": false, "expect": 6}, {"name": "أولية بينها", "args": {"arr": [5, 7, 11]}, "big": false, "expect": 1}, {"name": "مئوية", "args": {"arr": [100, 75, 50]}, "big": false, "expect": 25}, {"name": "مفردة", "args": {"arr": [7]}, "big": false, "expect": 7}], "big_count": 1}, {"id": "p04", "title": "أطول تتابع متزايد", "statement": "أوجد طول أطول تتابع متزايد تمامًا (بدقة) داخل المصفوفة.", "inputs": [{"key": "arr", "label": "المصفوفة", "type": "array", "example": "10 9 2 5 3 7 101 18"}], "tests": [{"name": "كلاسيكية", "args": {"arr": [10, 9, 2, 5, 3, 7, 101, 18]}, "big": false, "expect": 4}, {"name": "بدقة", "args": {"arr": [7, 7, 7, 7]}, "big": false, "expect": 1}, {"name": "متقاطعة", "args": {"arr": [0, 1, 0, 3, 2, 3]}, "big": false, "expect": 4}, {"name": "صاعدة", "args": {"arr": [1, 2, 3, 4]}, "big": false, "expect": 4}], "big_count": 1}, {"id": "p05", "title": "زوج المجموع المستهدف", "statement": "أوجد زوج الفهارس (i\u003cj) الذي مجموع عناصرهما يساوي الهدف، وأعد أصغر j ثم أصغر i، أو null إن لم يوجد.", "inputs": [{"key": "arr", "label": "المصفوفة", "type": "array", "example": "2 7 11 15"}, {"key": "target", "label": "الهدف", "type": "int", "example": "9"}], "tests": [{"name": "أساسية", "args": {"arr": [2, 7, 11, 15], "target": 9}, "big": false, "expect": [0, 1]}, {"name": "وسطية", "args": {"arr": [3, 2, 4], "target": 6}, "big": false, "expect": [1, 2]}, {"name": "مكررة", "args": {"arr": [3, 3], "target": 6}, "big": false, "expect": [0, 1]}, {"name": "ترتيب أولوية", "args": {"arr": [1, 2, 3, 3], "target": 5}, "big": false, "expect": [1, 2]}, {"name": "لا يوجد", "args": {"arr": [1, 2], "target": 100}, "big": false, "expect": null}], "big_count": 1}, {"id": "p06", "title": "فحص المتلازمة", "statement": "هل النص المعطى متلازمة؟ تجاهل المسافات وعلامات الترقيم وحالة الأحرف.", "inputs": [{"key": "s", "label": "النص", "type": "string", "example": "خوخ"}], "tests": [{"name": "عربية", "args": {"s": "خوخ"}, "big": false, "expect": true}, {"name": "عربية غير متلازمة", "args": {"s": "مرحبا"}, "big": false, "expect": false}, {"name": "لاتينية بترقيم", "args": {"s": "A man, a plan, a canal: Panama"}, "big": false, "expect": true}, {"name": "رقم وحرف", "args": {"s": "0P"}, "big": false, "expect": false}, {"name": "مختلطة", "args": {"s": "AbBa"}, "big": false, "expect": true}], "big_count": 0}, {"id": "p07", "title": "فيبوناتشي المودولي", "statement": "احسب الحد رقم N من متتالية فيبوناتشي (F(0)=0، F(1)=1) modulo 1000000007.", "inputs": [{"key": "n", "label": "N", "type": "int", "example": "10"}], "tests": [{"name": "N=0", "args": {"n": 0}, "big": false, "expect": 0}, {"name": "N=1", "args": {"n": 1}, "big": false, "expect": 1}, {"name": "N=10", "args": {"n": 10}, "big": false, "expect": 55}, {"name": "N=100", "args": {"n": 100}, "big": false, "expect": 687995182}, {"name": "N=100000", "args": {"n": 100000}, "big": false, "expect": 911435502}], "big_count": 1}, {"id": "p08", "title": "فرز تصاعدي", "statement": "رتب عناصر المصفوفة تصاعديًا.", "inputs": [{"key": "arr", "label": "المصفوفة", "type": "array", "example": "3 1 2"}], "tests": [{"name": "صغيرة", "args": {"arr": [3, 1, 2]}, "big": false, "expect": [1, 2, 3]}, {"name": "مفردة", "args": {"arr": [5]}, "big": false, "expect": [5]}, {"name": "مكررة", "args": {"arr": [2, 2, 1]}, "big": false, "expect": [1, 2, 2]}, {"name": "سالبة", "args": {"arr": [-1, -5, 3]}, "big": false, "expect": [-5, -1, 3]}], "big_count": 1}, {"id": "p09", "title": "توازن الأقواس", "statement": "هل كل الأقواس في النص متوازنة؟", "inputs": [{"key": "s", "label": "النص", "type": "string", "example": "()[]{}"}], "tests": [{"name": "زوج", "args": {"s": "()"}, "big": false, "expect": true}, {"name": "أنواع", "args": {"s": "()[]{}"}, "big": false, "expect": true}, {"name": "خاطئة", "args": {"s": "(]"}, "big": false, "expect": false}, {"name": "متداخلة خاطئة", "args": {"s": "([)]"}, "big": false, "expect": false}, {"name": "متداخلة صحيحة", "args": {"s": "{[]}"}, "big": false, "expect": true}, {"name": "فارغ", "args": {"s": ""}, "big": false, "expect": true}, {"name": "قوس زائد", "args": {"s": "]"}, "big": false, "expect": false}], "big_count": 0}, {"id": "p10", "title": "أكبر مجموع متصل", "statement": "أوجد أكبر مجموع لتتابع متصل من عناصر المصفوفة (على الأقل عنصر واحد).", "inputs": [{"key": "arr", "label": "المصفوفة", "type": "array", "example": "-2 1 -3 4 -1 2 1 -5 4"}], "tests": [{"name": "كلاسيكية", "args": {"arr": [-2, 1, -3, 4, -1, 2, 1, -5, 4]}, "big": false, "expect": 6}, {"name": "كل سالبة", "args": {"arr": [-3, -1, -2]}, "big": false, "expect": -1}, {"name": "مفردة", "args": {"arr": [5]}, "big": false, "expect": 5}, {"name": "موجبة", "args": {"arr": [1, 2, 3]}, "big": false, "expect": 6}], "big_count": 1}, {"id": "p11", "title": "البحث الثنائي", "statement": "طبّق البحث الثنائي لإيجاد موقع الهدف في مصفوفة مرتبة تصاعديًا، أو -1 إن لم يوجد.", "inputs": [{"key": "arr", "label": "مصفوفة مرتبة", "type": "array", "example": "1 3 5 7 9"}, {"key": "target", "label": "الهدف", "type": "int", "example": "7"}], "tests": [{"name": "موجود", "args": {"arr": [1, 3, 5, 7, 9], "target": 7}, "big": false, "expect": 3}, {"name": "مفقود", "args": {"arr": [1, 3, 5, 7, 9], "target": 4}, "big": false, "expect": -1}, {"name": "فارغة", "args": {"arr": [], "target": 1}, "big": false, "expect": -1}, {"name": "مفردة موجودة", "args": {"arr": [5], "target": 5}, "big": false, "expect": 0}, {"name": "أول عنصر", "args": {"arr": [1, 3, 5], "target": 1}, "big": false, "expect": 0}], "big_count": 2}, {"id": "p12", "title": "القوة المودولية", "statement": "احسب base^exp modulo 1000000007 حتى مع أسس ضخمة.", "inputs": [{"key": "a", "label": "الأساس", "type": "int", "example": "2"}, {"key": "b", "label": "الأس", "type": "int", "example": "10"}], "tests": [{"name": "2^10", "args": {"a": 2, "b": 10}, "big": false, "expect": 1024}, {"name": "أس صفر", "args": {"a": 7, "b": 0}, "big": false, "expect": 1}, {"name": "صغيرة", "args": {"a": 3, "b": 5}, "big": false, "expect": 243}], "big_count": 2}, {"id": "r4_novel", "title": "أزواج القسمة (خارج مكتبة المنافِس)", "statement": "في مصفوفة من الأعداد الصحيحة، احسب عدد الأزواج (i\u003cj) التي يكون مجموع قيمتيها مقسومًا على K دون باقٍ.", "inputs": [{"key": "arr", "label": "المصفوفة", "type": "array", "example": "1 3 2 6 1 2"}, {"key": "k", "label": "K", "type": "int", "example": "3"}], "tests": [{"name": "أساسية", "args": {"arr": [1, 3, 2, 6, 1, 2], "k": 3}, "big": false, "expect": 5}, {"name": "مفردة", "args": {"arr": [5], "k": 3}, "big": false, "expect": 0}, {"name": "K=1", "args": {"arr": [1, 2, 3], "k": 1}, "big": false, "expect": 3}, {"name": "سالبة", "args": {"arr": [-1, 1, 4, 2], "k": 5}, "big": false, "expect": 2}], "big_count": 1}]};
+const E = window.AlMunafis;
+
+/* ---------- تعبئة الحكم والإحصاءات ---------- */
+(function(){
+  const sc = RESULTS.score;
+  document.getElementById('adoptChip').textContent = RESULTS.adopted ? 'مُعتمَد ✓ بعد المنافسة' : 'غير معتمد';
+  document.getElementById('verdictTxt').textContent = RESULTS.adopted ? 'الحُكم: يُعتمَد المنافِس ✓' : 'الحُكم: غير معتمد';
+  document.getElementById('verdictSub').textContent = RESULTS.verdict + ` — النتيجة: المنافِس ${sc.challenger} · النموذج ${sc.model} · تعادل ${sc.tie} (بتاريخ ${RESULTS.meta.date}).`;
+  const r1=RESULTS.rounds.r1_accuracy, r2=RESULTS.rounds.r2_speed, r3=RESULTS.rounds.r3_stress;
+  document.getElementById('speedupHero').textContent = '×' + r2.speedup_x.toLocaleString('en-US');
+  const stats=[
+    [`${r1.challenger.tests_passed}/${r1.challenger.tests_total}`,'دقة المنافِس على البنك'],
+    [`×${r2.speedup_x.toLocaleString('en-US')}`,'تفوق سرعي على النموذج'],
+    [`${r3.repeats}× / ${(r3.challenger_ms/1000).toFixed(1)}s`,'إجهاد بلا تدهور'],
+    [`${sc.challenger}–${sc.model}–${sc.tie}`,'النتيجة (فوز–خسارة–تعادل)'],
+  ];
+  document.getElementById('stats').innerHTML = stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+})();
+
+/* ---------- لوحة الجولات ---------- */
+(function(){
+  const R=RESULTS.rounds, W={challenger:['المنافِس','w-ch'],model:['النموذج','w-md'],tie:['تعادل','w-tie']};
+  const rows=[
+    ['1 — الدقة (البنك المشترك)',
+     `${R.r1_accuracy.challenger.tests_passed}/${R.r1_accuracy.challenger.tests_total} (${R.r1_accuracy.challenger.percent}%)`,
+     `${R.r1_accuracy.model.tests_passed}/${R.r1_accuracy.model.tests_total} (${R.r1_accuracy.model.percent}%)`, R.r1_accuracy.winner],
+    ['2 — السرعة (تكليف → إجابة مُتحقَّق منها)',
+     `${R.r2_speed.challenger_ms.toLocaleString('en-US')} ms`,
+     `${R.r2_speed.model_total_s.toLocaleString('en-US')} s (تأليف ${R.r2_speed.model.authoring_s}s + تنفيذ ${R.r2_speed.model.execution_ms}ms)`,
+     R.r2_speed.winner],
+    ['3 — الإجهاد (×'+R.r3_stress.repeats+')',
+     `${R.r3_stress.challenger_ms.toLocaleString('en-US')} ms`,
+     `≈ ${Math.round(R.r3_stress.model_equivalent_s).toLocaleString('en-US')} s معادلة`, R.r3_stress.winner],
+    ['4 — الجِدّة (مسألة خارج المكتبة)',
+     R.r4_novelty.challenger_solved?'حلّها':'رفض أمين ✗',
+     R.r4_novelty.model_solved?'حلّها 5/5':'فشل', R.r4_novelty.winner],
+  ];
+  document.querySelector('#roundsTbl tbody').innerHTML = rows.map(r=>
+    `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="${W[r[3]][1]}">${W[r[3]][0]}</td></tr>`).join('');
+})();
+
+/* ---------- النتيجة بمسألة بمسألة ---------- */
+(function(){
+  const W={challenger:['المنافِس','w-ch'],model:['النموذج','w-md'],tie:['تعادل','w-tie']};
+  const rows=Object.entries(RESULTS.per_problem).map(([id,v])=>{
+    const c=v.challenger, m=v.model;
+    let w = (c.solved===m.solved)?'tie':(c.solved?'challenger':'model');
+    let note='';
+    if(id.startsWith('r4')) note='خارج مكتبة المنافِس عمدًا — جولة الجِدّة';
+    else if(c.solved&&m.solved) note='حلّاهما كاملين';
+    else if(!c.solved) note='رفض المنافِس';
+    return `<tr><td>${v.title}</td><td class="num ${c.solved?'pass':'fail'}">${c.passed}/${c.total}</td><td class="num ${m.solved?'pass':'fail'}">${m.passed}/${m.total}</td><td class="${W[w][1]}">${note||W[w][0]}</td></tr>`;
+  });
+  document.querySelector('#perTbl tbody').innerHTML=rows.join('');
+})();
+
+/* ---------- الحلّال الحي ---------- */
+(function(){
+  const sel=document.getElementById('probSel');
+  BENCH.problems.forEach(p=>{
+    const o=document.createElement('option');
+    o.value=p.id; o.textContent=(p.id.startsWith('r4')?'⭑ ':'')+p.title;
+    sel.appendChild(o);
+  });
+  const stmtBox=document.getElementById('stmtBox'), fields=document.getElementById('fields'),
+        out=document.getElementById('out'), bigNote=document.getElementById('bigNote');
+  function cur(){ return BENCH.problems.find(p=>p.id===sel.value); }
+  function render(){
+    const p=cur();
+    stmtBox.innerHTML=`<b>${p.title}</b> — ${p.statement}`;
+    fields.innerHTML=p.inputs.map((f,i)=>`<div class="field"><label>${f.label} (${f.type==='array'?'أرقام مفصولة بمسافة أو فاصلة':f.type==='int'?'عدد صحيح':'نص'})</label><input id="in_${i}" placeholder="${f.example}" value="${f.example}"></div>`).join('');
+    out.hidden=true; out.innerHTML='';
+    bigNote.style.display = p.id.startsWith('r4') ? 'none' : '';
+  }
+  function parseVal(f,raw){
+    raw=String(raw).trim();
+    if(f.type==='array'){
+      const arr=raw.split(/[\s,]+/).filter(x=>x.length).map(Number);
+      if(arr.some(x=>!Number.isFinite(x))) throw new Error('قيمة غير رقمية في المصفوفة');
+      return arr;
+    }
+    if(f.type==='int'){ const n=Number(raw); if(!Number.isInteger(n)) throw new Error('القيمة يجب أن تكون عددًا صحيحًا'); return n; }
+    return raw;
+  }
+  function argsOf(){
+    const p=cur(), args={};
+    p.inputs.forEach((f,i)=>{ args[f.key]=parseVal(f, document.getElementById('in_'+i).value); });
+    return args;
+  }
+  function show(html){ out.hidden=false; out.innerHTML=html; }
+  document.getElementById('btnSolve').onclick=()=>{
+    const p=cur(); const t0=performance.now();
+    let html;
+    try{
+      const r=E.solveByStatement(p.statement, argsOf());
+      const ms=(performance.now()-t0).toFixed(2);
+      html = r.solved
+        ? `<b>الحل (${ms} ms):</b>\n${JSON.stringify(r.answer,null,1)}\n\nالخوارزمية المختارة: ${r.rule}`
+        : `<span class="fail">رفض أمين:</span> ${r.reason}\n\nهذه الجولة كانت منصّةً للنموذج — راجع الجولة 4 في اللوحة أعلاه.`;
+    }catch(e){ html=`<span class="fail">خطأ في المدخلات:</span> ${e.message}`; }
+    show(html);
+  };
+  document.getElementById('btnTests').onclick=()=>{
+    const p=cur();
+    if(p.id.startsWith('r4')){ show(`<span class="fail">✗ خارج المكتبة بالتصميم:</span> لا توجد خوارزمية مطابقة في <code>RULES</code> لهذه المسألة — النموذج فاز بهذه الجولة (5/5).`); return; }
+    const pid=E.classify(p.statement); const t0=performance.now();
+    let rows='', ok=0;
+    p.tests.forEach(t=>{
+      let ans=null, good=false;
+      try{ ans=E.SOLVERS[pid](t.args); good=JSON.stringify(ans)===JSON.stringify(t.expect); }catch(e){}
+      if(good) ok++;
+      rows+=`<div class="tline"><span>${good?'<span class="pass">✓</span>':'<span class="fail">✗</span>'} ${t.name}</span><span>حصل=${JSON.stringify(ans)}</span></div>`;
+    });
+    const ms=(performance.now()-t0).toFixed(1);
+    show(`<b>الاختبارات المضمّنة: ${ok}/${p.tests.length} في ${ms} ms</b>\n${rows}\n\nملاحظة: الاختبارات الضخمة (${p.big_count||0}) تُنفَّذ عبر challenger.py وتُقارن ببصمة SHA-256.`);
+  };
+  document.getElementById('btnStress').onclick=()=>{
+    const p=cur();
+    if(p.id.startsWith('r4')){ show('<span class="fail">لا يمكن تكرار حلٍّ غير موجود أصلاً —</span> هذه مسألة الجِدّة.'); return; }
+    const pid=E.classify(p.statement); const args=p.tests[0].args; const t0=performance.now();
+    let last;
+    for(let i=0;i<100;i++) last=E.SOLVERS[pid](args);
+    const ms=(performance.now()-t0).toFixed(1);
+    show(`<b>100 تكرار على "${p.tests[0].name}" في ${ms} ms</b>\nآخر إجابة: ${JSON.stringify(last)}\nالنمط نفسه الذي فاز به المنافِس الجولة 3: تنفيذ متكرر بلا تدهور ولا تعب.`);
+  };
+  sel.onchange=render; render();
+})();
+</script>
+</body>
+</html>

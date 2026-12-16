@@ -1,0 +1,127 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "benchmark_reference",
+  "created_utc": "2026-12-16T00:46:11+00:00",
+  "payload_sha256": "c4b26365bd84c34eaad75d83360c63482fa29abec8ff4d325b84a04a118f72ed",
+  "meta": {
+    "command": "python3 main.py freeze — يجب إعادة التجميد الصريح عند أي توسعة مقصودة للمعيار"
+  },
+  "payload": {
+    "tolerance_points": 1.0,
+    "overall": {
+      "pass": 41,
+      "total": 41,
+      "pass_rate": 100.0
+    },
+    "per_family": {
+      "code_review": {
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      "composite": {
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "data_analysis": {
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      "doc_compare": {
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      "formula": {
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "git": {
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "graph": {
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      "integrations": {
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "learning": {
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "log_analysis": {
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      "multilang": {
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      "planning": {
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      "reporting": {
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      "repository": {
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "reverse_engineering": {
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      "scheduling": {
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      "schema_copy": {
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      "search": {
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      "terminal": {
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      "text_metrics": {
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      "threads": {
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      }
+    },
+    "families_with_line": 21,
+    "benchmark_sha256": "7f7461c0724b14bb39e1de5c4859d51e1e6215ed98c5d681ef8d5e9f424b5247"
+  }
+}

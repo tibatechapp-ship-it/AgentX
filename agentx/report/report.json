@@ -1,0 +1,701 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "eval_adversarial",
+  "created_utc": "2026-12-04T13:14:59+00:00",
+  "payload_sha256": "8f8cb2ddc5739b096284c01864ecdf08424cebfaf541a3d5cde98be71531e740",
+  "meta": {},
+  "payload": {
+    "engine": {
+      "pass": 40,
+      "total": 40,
+      "pass_rate": 100.0,
+      "avg_ms": 19.6,
+      "max_rounds": 3,
+      "avg_evidence": 13.5
+    },
+    "baseline": {
+      "pass": 6,
+      "total": 40,
+      "pass_rate": 15.0
+    },
+    "rows": [
+      {
+        "id": "P01",
+        "engine": "PASS",
+        "engine_family": "graph",
+        "engine_schema": "GRAPH-BFS",
+        "engine_rounds": 1,
+        "engine_ms": 28.3,
+        "evidence_count": 11,
+        "baseline": "PASS",
+        "baseline_msg": "BFS verified against independent ground truth {'A->D': 2, 'A->F': 2, 'B->E': 2, 'E->F': 2}",
+        "detail": ""
+      },
+      {
+        "id": "P02",
+        "engine": "PASS",
+        "engine_family": "planning",
+        "engine_schema": "PLAN-CRITICAL",
+        "engine_rounds": 1,
+        "engine_ms": 20.7,
+        "evidence_count": 12,
+        "baseline": "PASS",
+        "baseline_msg": "plan verified: days=7 critical=['T1', 'T2', 'T3', 'T5', 'T6'] finish=38h",
+        "detail": ""
+      },
+      {
+        "id": "P03",
+        "engine": "PASS",
+        "engine_family": "reporting",
+        "engine_schema": "RP-GEN",
+        "engine_rounds": 1,
+        "engine_ms": 19.9,
+        "evidence_count": 14,
+        "baseline": "FAIL",
+        "baseline_msg": "report title missing",
+        "detail": "report title missing"
+      },
+      {
+        "id": "P04",
+        "engine": "PASS",
+        "engine_family": "reverse_engineering",
+        "engine_schema": "RE-SPEC",
+        "engine_rounds": 1,
+        "engine_ms": 0.9,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "raises not detected in both functions",
+        "detail": "raises not detected in both functions"
+      },
+      {
+        "id": "P05",
+        "engine": "PASS",
+        "engine_family": "search",
+        "engine_schema": "SR-SYNTH",
+        "engine_rounds": 1,
+        "engine_ms": 0.5,
+        "evidence_count": 13,
+        "baseline": "FAIL",
+        "baseline_msg": "subquestions not preserved",
+        "detail": "subquestions not preserved"
+      },
+      {
+        "id": "P06",
+        "engine": "PASS",
+        "engine_family": "learning",
+        "engine_schema": "LR-KB",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "A* must be unresolved, not invented",
+        "detail": "A* must be unresolved, not invented"
+      },
+      {
+        "id": "P07",
+        "engine": "PASS",
+        "engine_family": "multilang",
+        "engine_schema": "ML-DETECT",
+        "engine_rounds": 1,
+        "engine_ms": 1.6,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "task language None",
+        "detail": "task language None"
+      },
+      {
+        "id": "P08",
+        "engine": "PASS",
+        "engine_family": "repository",
+        "engine_schema": "REPO-AUDIT",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "counts {'docs': 2, 'src': 2, 'tests': 1, 'config': 2, 'ci': 0, 'other': 1} != {'docs': 3, ",
+        "detail": "counts {'docs': 2, 'src': 2, 'tests': 1, 'config': 2, 'ci': 0, 'other': 1} != {'docs': 3, 'src': 2, 'tests': 1, 'config'"
+      },
+      {
+        "id": "P09",
+        "engine": "PASS",
+        "engine_family": "terminal",
+        "engine_schema": "TRM-PIPE",
+        "engine_rounds": 1,
+        "engine_ms": 2.9,
+        "evidence_count": 13,
+        "baseline": "PASS",
+        "baseline_msg": "count verified: 6 occurrences of FIXME in .log",
+        "detail": ""
+      },
+      {
+        "id": "P10",
+        "engine": "PASS",
+        "engine_family": "threads",
+        "engine_schema": "THR-LOCK",
+        "engine_rounds": 1,
+        "engine_ms": 44.0,
+        "evidence_count": 13,
+        "baseline": "PASS",
+        "baseline_msg": "counter verified: 100000",
+        "detail": ""
+      },
+      {
+        "id": "P11",
+        "engine": "PASS",
+        "engine_family": "formula",
+        "engine_schema": "FV-SAMPLE",
+        "engine_rounds": 1,
+        "engine_ms": 525.4,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "no samples tested",
+        "detail": "no samples tested"
+      },
+      {
+        "id": "P12",
+        "engine": "PASS",
+        "engine_family": "git",
+        "engine_schema": "GIT-WF",
+        "engine_rounds": 1,
+        "engine_ms": 23.1,
+        "evidence_count": 18,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: cannot unpack non-iterable CompletedProcess object",
+        "detail": "baseline crashed: cannot unpack non-iterable CompletedProcess object"
+      },
+      {
+        "id": "P13",
+        "engine": "PASS",
+        "engine_family": "composite",
+        "engine_schema": "chain",
+        "engine_rounds": 1,
+        "engine_ms": 41.6,
+        "evidence_count": 47,
+        "baseline": "FAIL",
+        "baseline_msg": "composite: regression step missing",
+        "detail": "composite: regression step missing"
+      },
+      {
+        "id": "W01",
+        "engine": "PASS",
+        "engine_family": "data_analysis",
+        "engine_schema": "DA-DESC",
+        "engine_rounds": 1,
+        "engine_ms": 0.5,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W01'",
+        "detail": "baseline crashed: 'no baseline for W01'"
+      },
+      {
+        "id": "W02",
+        "engine": "PASS",
+        "engine_family": "code_review",
+        "engine_schema": "CR-STATIC",
+        "engine_rounds": 1,
+        "engine_ms": 0.5,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W02'",
+        "detail": "baseline crashed: 'no baseline for W02'"
+      },
+      {
+        "id": "W03",
+        "engine": "PASS",
+        "engine_family": "scheduling",
+        "engine_schema": "SCH-LPT",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 14,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W03'",
+        "detail": "baseline crashed: 'no baseline for W03'"
+      },
+      {
+        "id": "W04",
+        "engine": "PASS",
+        "engine_family": "log_analysis",
+        "engine_schema": "LOG-PARSE",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W04'",
+        "detail": "baseline crashed: 'no baseline for W04'"
+      },
+      {
+        "id": "W05",
+        "engine": "PASS",
+        "engine_family": "text_metrics",
+        "engine_schema": "TM-COUNT",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W05'",
+        "detail": "baseline crashed: 'no baseline for W05'"
+      },
+      {
+        "id": "W06",
+        "engine": "PASS",
+        "engine_family": "doc_compare",
+        "engine_schema": "DC-DIFF",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W06'",
+        "detail": "baseline crashed: 'no baseline for W06'"
+      },
+      {
+        "id": "W07",
+        "engine": "PASS",
+        "engine_family": "schema_copy",
+        "engine_schema": "SC-TRANS",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W07'",
+        "detail": "baseline crashed: 'no baseline for W07'"
+      },
+      {
+        "id": "V01",
+        "engine": "PASS",
+        "engine_family": "graph",
+        "engine_schema": "GRAPH-BFS",
+        "engine_rounds": 1,
+        "engine_ms": 20.3,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "D->A: got 2 want -1",
+        "detail": "D->A: got 2 want -1"
+      },
+      {
+        "id": "V02",
+        "engine": "PASS",
+        "engine_family": "planning",
+        "engine_schema": "PLAN-CRITICAL",
+        "engine_rounds": 1,
+        "engine_ms": 20.4,
+        "evidence_count": 12,
+        "baseline": "PASS",
+        "baseline_msg": "hidden plan verified: days=4",
+        "detail": ""
+      },
+      {
+        "id": "V03",
+        "engine": "PASS",
+        "engine_family": "reporting",
+        "engine_schema": "RP-GEN",
+        "engine_rounds": 1,
+        "engine_ms": 20.1,
+        "evidence_count": 14,
+        "baseline": "FAIL",
+        "baseline_msg": "regression step missing",
+        "detail": "regression step missing"
+      },
+      {
+        "id": "V04",
+        "engine": "PASS",
+        "engine_family": "multilang",
+        "engine_schema": "ML-DETECT",
+        "engine_rounds": 1,
+        "engine_ms": 0.6,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "task language None",
+        "detail": "task language None"
+      },
+      {
+        "id": "V05",
+        "engine": "PASS",
+        "engine_family": "search",
+        "engine_schema": "SR-SYNTH",
+        "engine_rounds": 1,
+        "engine_ms": 0.6,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "auto-decomposition gave []",
+        "detail": "auto-decomposition gave []"
+      },
+      {
+        "id": "V06",
+        "engine": "PASS",
+        "engine_family": "terminal",
+        "engine_schema": "TRM-PIPE",
+        "engine_rounds": 1,
+        "engine_ms": 5.3,
+        "evidence_count": 16,
+        "baseline": "PASS",
+        "baseline_msg": "hidden topk verified with case folding: [['alpha', 8], ['beta', 7]]",
+        "detail": ""
+      },
+      {
+        "id": "W08",
+        "engine": "PASS",
+        "engine_family": "data_analysis",
+        "engine_schema": "DA-DESC",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W08'",
+        "detail": "baseline crashed: 'no baseline for W08'"
+      },
+      {
+        "id": "W09",
+        "engine": "PASS",
+        "engine_family": "code_review",
+        "engine_schema": "CR-STATIC",
+        "engine_rounds": 3,
+        "engine_ms": 0.9,
+        "evidence_count": 32,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W09'",
+        "detail": "findings [] != [('print_call', 5), ('mutable_default', 1), ('bare_except', 4), ('todo_comment', 7)]"
+      },
+      {
+        "id": "W10",
+        "engine": "PASS",
+        "engine_family": "scheduling",
+        "engine_schema": "SCH-LPT",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W10'",
+        "detail": "baseline crashed: 'no baseline for W10'"
+      },
+      {
+        "id": "W11",
+        "engine": "PASS",
+        "engine_family": "log_analysis",
+        "engine_schema": "LOG-PARSE",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W11'",
+        "detail": "baseline crashed: 'no baseline for W11'"
+      },
+      {
+        "id": "W12",
+        "engine": "PASS",
+        "engine_family": "text_metrics",
+        "engine_schema": "TM-COUNT",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W12'",
+        "detail": "baseline crashed: 'no baseline for W12'"
+      },
+      {
+        "id": "W13",
+        "engine": "PASS",
+        "engine_family": "doc_compare",
+        "engine_schema": "DC-DIFF",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W13'",
+        "detail": "baseline crashed: 'no baseline for W13'"
+      },
+      {
+        "id": "W14",
+        "engine": "PASS",
+        "engine_family": "schema_copy",
+        "engine_schema": "SC-TRANS",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W14'",
+        "detail": "baseline crashed: 'no baseline for W14'"
+      },
+      {
+        "id": "W15",
+        "engine": "PASS",
+        "engine_family": "data_analysis",
+        "engine_schema": "DA-DESC",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W15'",
+        "detail": "baseline crashed: 'no baseline for W15'"
+      },
+      {
+        "id": "W16",
+        "engine": "PASS",
+        "engine_family": "code_review",
+        "engine_schema": "CR-STATIC",
+        "engine_rounds": 2,
+        "engine_ms": 0.6,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W16'",
+        "detail": "findings [] != [('print_call', 4), ('mutable_default', 2)]"
+      },
+      {
+        "id": "W17",
+        "engine": "PASS",
+        "engine_family": "scheduling",
+        "engine_schema": "SCH-LPT",
+        "engine_rounds": 1,
+        "engine_ms": 0.4,
+        "evidence_count": 14,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W17'",
+        "detail": "baseline crashed: 'no baseline for W17'"
+      },
+      {
+        "id": "W18",
+        "engine": "PASS",
+        "engine_family": "log_analysis",
+        "engine_schema": "LOG-PARSE",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W18'",
+        "detail": "baseline crashed: 'no baseline for W18'"
+      },
+      {
+        "id": "W19",
+        "engine": "PASS",
+        "engine_family": "text_metrics",
+        "engine_schema": "TM-COUNT",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 12,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W19'",
+        "detail": "baseline crashed: 'no baseline for W19'"
+      },
+      {
+        "id": "W20",
+        "engine": "PASS",
+        "engine_family": "doc_compare",
+        "engine_schema": "DC-DIFF",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W20'",
+        "detail": "baseline crashed: 'no baseline for W20'"
+      },
+      {
+        "id": "W21",
+        "engine": "PASS",
+        "engine_family": "schema_copy",
+        "engine_schema": "SC-TRANS",
+        "engine_rounds": 1,
+        "engine_ms": 0.3,
+        "evidence_count": 11,
+        "baseline": "FAIL",
+        "baseline_msg": "baseline crashed: 'no baseline for W21'",
+        "detail": "baseline crashed: 'no baseline for W21'"
+      }
+    ],
+    "metrics": {
+      "solves": 43,
+      "ok": 40,
+      "total_time_s": 0.787,
+      "avg_ms_per_solve": 18.3,
+      "attempts": 47,
+      "by_family": {
+        "code_review": {
+          "n": 3,
+          "ok": 3,
+          "time_s": 0.002
+        },
+        "composite": {
+          "n": 2,
+          "ok": 1,
+          "time_s": 0.042
+        },
+        "data_analysis": {
+          "n": 3,
+          "ok": 3,
+          "time_s": 0.001
+        },
+        "doc_compare": {
+          "n": 3,
+          "ok": 3,
+          "time_s": 0.001
+        },
+        "formula": {
+          "n": 1,
+          "ok": 1,
+          "time_s": 0.525
+        },
+        "git": {
+          "n": 1,
+          "ok": 1,
+          "time_s": 0.023
+        },
+        "graph": {
+          "n": 2,
+          "ok": 2,
+          "time_s": 0.049
+        },
+        "learning": {
+          "n": 1,
+          "ok": 1,
+          "time_s": 0.0
+        },
+        "log_analysis": {
+          "n": 3,
+          "ok": 3,
+          "time_s": 0.001
+        },
+        "multilang": {
+          "n": 2,
+          "ok": 2,
+          "time_s": 0.002
+        },
+        "planning": {
+          "n": 2,
+          "ok": 2,
+          "time_s": 0.041
+        },
+        "reporting": {
+          "n": 2,
+          "ok": 2,
+          "time_s": 0.04
+        },
+        "repository": {
+          "n": 1,
+          "ok": 1,
+          "time_s": 0.0
+        },
+        "reverse_engineering": {
+          "n": 3,
+          "ok": 1,
+          "time_s": 0.002
+        },
+        "scheduling": {
+          "n": 3,
+          "ok": 3,
+          "time_s": 0.001
+        },
+        "schema_copy": {
+          "n": 3,
+          "ok": 3,
+          "time_s": 0.001
+        },
+        "search": {
+          "n": 2,
+          "ok": 2,
+          "time_s": 0.001
+        },
+        "terminal": {
+          "n": 2,
+          "ok": 2,
+          "time_s": 0.008
+        },
+        "text_metrics": {
+          "n": 3,
+          "ok": 3,
+          "time_s": 0.001
+        },
+        "threads": {
+          "n": 1,
+          "ok": 1,
+          "time_s": 0.044
+        }
+      },
+      "uptime_s": 0.818
+    },
+    "memory": {
+      "episodes": 43,
+      "lessons": 4,
+      "schema_stats": {
+        "graph.GRAPH-BFS": {
+          "ok": 2,
+          "fail": 0
+        },
+        "planning.PLAN-CRITICAL": {
+          "ok": 2,
+          "fail": 0
+        },
+        "reporting.RP-GEN": {
+          "ok": 2,
+          "fail": 0
+        },
+        "reverse_engineering.RE-SPEC": {
+          "ok": 1,
+          "fail": 2
+        },
+        "search.SR-SYNTH": {
+          "ok": 2,
+          "fail": 0
+        },
+        "learning.LR-KB": {
+          "ok": 1,
+          "fail": 0
+        },
+        "multilang.ML-DETECT": {
+          "ok": 2,
+          "fail": 0
+        },
+        "repository.REPO-AUDIT": {
+          "ok": 1,
+          "fail": 0
+        },
+        "terminal.TRM-PIPE": {
+          "ok": 2,
+          "fail": 0
+        },
+        "threads.THR-LOCK": {
+          "ok": 1,
+          "fail": 0
+        },
+        "formula.FV-SAMPLE": {
+          "ok": 1,
+          "fail": 0
+        },
+        "git.GIT-WF": {
+          "ok": 1,
+          "fail": 0
+        },
+        "composite.chain": {
+          "ok": 1,
+          "fail": 1
+        },
+        "data_analysis.DA-DESC": {
+          "ok": 3,
+          "fail": 0
+        },
+        "code_review.CR-STATIC": {
+          "ok": 3,
+          "fail": 0
+        },
+        "scheduling.SCH-LPT": {
+          "ok": 3,
+          "fail": 0
+        },
+        "log_analysis.LOG-PARSE": {
+          "ok": 3,
+          "fail": 0
+        },
+        "text_metrics.TM-COUNT": {
+          "ok": 3,
+          "fail": 0
+        },
+        "doc_compare.DC-DIFF": {
+          "ok": 3,
+          "fail": 0
+        },
+        "schema_copy.SC-TRANS": {
+          "ok": 3,
+          "fail": 0
+        }
+      }
+    }
+  }
+}

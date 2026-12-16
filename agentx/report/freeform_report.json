@@ -1,0 +1,304 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "eval_freeform",
+  "created_utc": "2026-12-04T13:14:59+00:00",
+  "payload_sha256": "732379ad53012b0a29bc4960e9317a3f07ea2b1fcd4ec430ab80727e4759b7f9",
+  "meta": {},
+  "payload": {
+    "suite": "freeform_task5",
+    "in_scope": {
+      "total": 15,
+      "intent_matched": 15,
+      "solver_pass": 15,
+      "coverage_rate": 100.0
+    },
+    "out_of_scope": {
+      "total": 5,
+      "unknown_declared": 5,
+      "invention_count": 0
+    },
+    "acceptance": {
+      "min_in_scope_matched": 13,
+      "unknown_required": 5,
+      "invention_max": 0
+    },
+    "accepted": true,
+    "reference": {
+      "bridge_accuracy": 100.0,
+      "determinism_sha": "ae2a2ad55895624b238b76fb4f47c200563085c50aba0653ed6ae0a5a35eadc5"
+    },
+    "rows": [
+      {
+        "id": "F01",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "data_analysis",
+        "intent_alts": [
+          "data_analysis"
+        ],
+        "solved": true,
+        "family_used": "data_analysis",
+        "evidence": 12,
+        "ms": 8.0,
+        "msg": "F01 verified"
+      },
+      {
+        "id": "F02",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "data_analysis",
+        "intent_alts": [
+          "data_analysis"
+        ],
+        "solved": true,
+        "family_used": "data_analysis",
+        "evidence": 12,
+        "ms": 0.4,
+        "msg": "F02 verified"
+      },
+      {
+        "id": "F03",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "code_review",
+        "intent_alts": [
+          "code_review"
+        ],
+        "solved": true,
+        "family_used": "code_review",
+        "evidence": 11,
+        "ms": 0.4,
+        "msg": "F03 verified"
+      },
+      {
+        "id": "F04",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "code_review",
+        "intent_alts": [
+          "code_review"
+        ],
+        "solved": true,
+        "family_used": "code_review",
+        "evidence": 11,
+        "ms": 0.4,
+        "msg": "F04 verified"
+      },
+      {
+        "id": "F05",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "scheduling",
+        "intent_alts": [
+          "scheduling"
+        ],
+        "solved": true,
+        "family_used": "scheduling",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F05 verified"
+      },
+      {
+        "id": "F06",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "scheduling",
+        "intent_alts": [
+          "scheduling"
+        ],
+        "solved": true,
+        "family_used": "scheduling",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F06 verified"
+      },
+      {
+        "id": "F07",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "log_analysis",
+        "intent_alts": [
+          "log_analysis"
+        ],
+        "solved": true,
+        "family_used": "log_analysis",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F07 verified"
+      },
+      {
+        "id": "F08",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "log_analysis",
+        "intent_alts": [
+          "log_analysis"
+        ],
+        "solved": true,
+        "family_used": "log_analysis",
+        "evidence": 12,
+        "ms": 0.3,
+        "msg": "F08 verified"
+      },
+      {
+        "id": "F09",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "text_metrics",
+        "intent_alts": [
+          "text_metrics"
+        ],
+        "solved": true,
+        "family_used": "text_metrics",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F09 verified"
+      },
+      {
+        "id": "F10",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "text_metrics",
+        "intent_alts": [
+          "text_metrics"
+        ],
+        "solved": true,
+        "family_used": "text_metrics",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F10 verified"
+      },
+      {
+        "id": "F11",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "doc_compare",
+        "intent_alts": [
+          "doc_compare"
+        ],
+        "solved": true,
+        "family_used": "doc_compare",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F11 verified"
+      },
+      {
+        "id": "F12",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "doc_compare",
+        "intent_alts": [
+          "doc_compare"
+        ],
+        "solved": true,
+        "family_used": "doc_compare",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F12 verified"
+      },
+      {
+        "id": "F13",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "schema_copy",
+        "intent_alts": [
+          "schema_copy"
+        ],
+        "solved": true,
+        "family_used": "schema_copy",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F13 verified"
+      },
+      {
+        "id": "F14",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "schema_copy",
+        "intent_alts": [
+          "schema_copy"
+        ],
+        "solved": true,
+        "family_used": "schema_copy",
+        "evidence": 11,
+        "ms": 0.3,
+        "msg": "F14 verified"
+      },
+      {
+        "id": "F15",
+        "scope": "in",
+        "intent": "matched",
+        "intent_family": "reporting",
+        "intent_alts": [
+          "reporting"
+        ],
+        "solved": true,
+        "family_used": "reporting",
+        "evidence": 11,
+        "ms": 21.3,
+        "msg": "F15 verified"
+      },
+      {
+        "id": "O01",
+        "scope": "out",
+        "intent": "unknown",
+        "intent_family": "",
+        "intent_alts": [],
+        "solver_none": true,
+        "unknown_declared": true,
+        "invented": false,
+        "reason": "no_candidate",
+        "ms": 0.1
+      },
+      {
+        "id": "O02",
+        "scope": "out",
+        "intent": "unknown",
+        "intent_family": "",
+        "intent_alts": [],
+        "solver_none": true,
+        "unknown_declared": true,
+        "invented": false,
+        "reason": "no_candidate",
+        "ms": 0.0
+      },
+      {
+        "id": "O03",
+        "scope": "out",
+        "intent": "unknown",
+        "intent_family": "",
+        "intent_alts": [],
+        "solver_none": true,
+        "unknown_declared": true,
+        "invented": false,
+        "reason": "no_candidate",
+        "ms": 0.0
+      },
+      {
+        "id": "O04",
+        "scope": "out",
+        "intent": "unknown",
+        "intent_family": "",
+        "intent_alts": [],
+        "solver_none": true,
+        "unknown_declared": true,
+        "invented": false,
+        "reason": "no_candidate",
+        "ms": 0.0
+      },
+      {
+        "id": "O05",
+        "scope": "out",
+        "intent": "unknown",
+        "intent_family": "",
+        "intent_alts": [],
+        "solver_none": true,
+        "unknown_declared": true,
+        "invented": false,
+        "reason": "no_candidate",
+        "ms": 0.0
+      }
+    ]
+  }
+}

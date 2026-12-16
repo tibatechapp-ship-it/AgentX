@@ -1,0 +1,55 @@
+{
+  "schema": "agentx-textual/1",
+  "passed": 8,
+  "total": 8,
+  "rows": [
+    {
+      "id": "T-GR-1",
+      "pass": true,
+      "s": 0.03,
+      "detail": "solver success — المُدقق اجتاز داخل المحرك [P->S,P->U,Q->T]"
+    },
+    {
+      "id": "T-GR-2",
+      "pass": true,
+      "s": 0.02,
+      "detail": "solver success — المُدقق اجتاز داخل المحرك [a->e,b->e]"
+    },
+    {
+      "id": "T-FV-1",
+      "pass": true,
+      "s": 0.03,
+      "detail": "solver success — المُدقق اجتاز داخل المحرك [counterexample,samples,successful,verdict]"
+    },
+    {
+      "id": "T-FV-2",
+      "pass": true,
+      "s": 0.03,
+      "detail": "solver success — المُدقق اجتاز داخل المحرك [counterexample,samples,successful,verdict]"
+    },
+    {
+      "id": "T-FS-1",
+      "pass": true,
+      "s": 0.0,
+      "detail": "solver success — المُدقق اجتاز داخل المحرك [self_checked,simplified]"
+    },
+    {
+      "id": "T-TRM-1",
+      "pass": true,
+      "s": 0.0,
+      "detail": "solver success — المُدقق اجتاز داخل المحرك [count]"
+    },
+    {
+      "id": "T-TRM-2",
+      "pass": true,
+      "s": 0.01,
+      "detail": "solver success — المُدقق اجتاز داخل المحرك [top]"
+    },
+    {
+      "id": "T-GIT-1",
+      "pass": true,
+      "s": 0.02,
+      "detail": "solver success — المُدقق اجتاز داخل المحرك [branch,clean,commits,conflicts_resolved,create_branch,log,me]"
+    }
+  ]
+}

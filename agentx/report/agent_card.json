@@ -1,0 +1,289 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "agent_card",
+  "created_utc": "2026-12-16T00:46:10+00:00",
+  "payload_sha256": "f5d5fa91aaeaf0eba9d3faf2d58794bec1dd34759340733173c809a42c9fdf8a",
+  "meta": {},
+  "payload": {
+    "agent": "AgentX",
+    "version": "1.0.0",
+    "card_schema": "agent-card/1",
+    "capabilities": [
+      {
+        "name": "graph",
+        "title": "الرسوم البيانية",
+        "description": "Model entities + relations as G=(V,E); select algorithm by rules: BFS for unweighted shortest, Dijkstra for non-negative weights, Kahn for ordering, union-find/"
+      },
+      {
+        "name": "threads",
+        "title": "الخيوط والتزامن",
+        "description": "Shared state + multiple executors -> mandatory synchronization: lock for counters, bounded queue with sentinel shutdown for producer-consumer, pool for independ"
+      },
+      {
+        "name": "formula",
+        "title": "التحقق من الصيغ",
+        "description": "Verify claims structurally + numerically (>=120 samples plus boundaries); simplify by canonical normalization; verify numeric contexts directly."
+      },
+      {
+        "name": "terminal",
+        "title": "الترمينال",
+        "description": "Terminal usage rules: decompose the goal into stages (scope -> extract -> normalize -> aggregate -> rank -> limit), map stages to commands, verify exit codes, f"
+      },
+      {
+        "name": "git",
+        "title": "التحكم بالنسخ (Git)",
+        "description": "Git workflow rules: atomic commits on a branch, merge back (optionally --no-ff), resolve conflicts three-way (theirs/ours) per instruction, verify via log + sta"
+      },
+      {
+        "name": "planning",
+        "title": "ترتيب المشاريع والتخطيط",
+        "description": "Project planning: decompose into a dependency DAG, schedule earliest starts, find the critical path and duration; deterministic tie-breaks; CYCLE is declared, n"
+      },
+      {
+        "name": "reporting",
+        "title": "التقارير وخطط المراجعة والإصلاح",
+        "description": "تحويل نتائج الفحص إلى تقرير مرتب حسب الخطورة مع خطة مراجعة أخطاء قابلة للتنفيذ، وكل خطوة إصلاح تُختَم باختبار انحدار وإعادة تشغيل."
+      },
+      {
+        "name": "reverse_engineering",
+        "title": "الهندسة العكسية",
+        "description": "استخراج مواصفة سلوكية من كود مجهول ساكناً: بنية الدوال وتدفق الاستدعاءات وقواعد التحقق — المواصفة قبل أي تعديل، والكود المجهول لا يُنفَّذ أبداً."
+      },
+      {
+        "name": "search",
+        "title": "البحث الشامل بسجل أدلة",
+        "description": "بحث منهجي: تفكيك السؤال إلى أسئلة فرعية، فحص كل مصدر لكل سؤال، استخراج أدلة اقتباس حرفي مع معرف المصدر، وإعلان الأسئلة بلا دليل صراحة بدل اختراع إجابة."
+      },
+      {
+        "name": "learning",
+        "title": "التعلم عند عدم المعرفة",
+        "description": "حين يظهر مفهوم لا يعرفه: يبحث في قاعدة المعرفة المتاحة، يبني درساً (تعريف + مثال + خطوة تحقق) من المصدر كما هو، يخزنه في الذاكرة، ويضع خطة دراسة؛ المجهول الغائب"
+      },
+      {
+        "name": "multilang",
+        "title": "تعدد اللغات (بشرية وبرمجية)",
+        "description": "يكشف لغة المهمة ولغة كل مقطع كود بالبصمات النحوية، ويطبّع الأهداف عبر جدول ثنائي اللغة — المهمة بالعربية أو الإنجليزية تعطي نفس الأهداف الكانونية ونفس مسار الحل"
+      },
+      {
+        "name": "repository",
+        "title": "المستودعات وترتيب المشاريع",
+        "description": "تدقيق هيكل المستودع من شجرة الملفات: تصنيف، كشف الناقص (README/اختبارات/رخصة/CI)، وهيكل مرتب مقترح — بجانب عمليات git في عائلة git المنفصلة."
+      },
+      {
+        "name": "integrations",
+        "title": "الربط بالبرامج",
+        "description": "موائمات موحدة لأدوات خارجية (GitHub/Vercel/Canva/Docker/Make): فحص توفر فعلي، خطة أوامر بكل خطوة ولماذا، وتنفيذ عند التوفر فقط — وإلا خطة جاهزة بلا ادعاء نجاح."
+      },
+      {
+        "name": "data_analysis",
+        "title": "تحليل البيانات الجدولية",
+        "description": "Tabular descriptive statistics: per-column numeric summaries (count/mean/min/max, rounded to 2 decimals) and categorical summaries (unique/top value); fully det"
+      },
+      {
+        "name": "code_review",
+        "title": "مراجعة الكود الساكنة",
+        "description": "Static Python review with an executable checklist (print calls, mutable defaults, bare except, TODO/FIXME comments, long lines); findings carry check/line/detai"
+      },
+      {
+        "name": "scheduling",
+        "title": "توزيع الأحمال والجدولة المتوازية",
+        "description": "Independent-task workload balancing across N workers: deterministic LPT (heaviest first, id tie-break, least-loaded worker with lowest-index tie-break); returns"
+      },
+      {
+        "name": "log_analysis",
+        "title": "تحليل السجلات",
+        "description": "Deterministic log parsing for the documented format 'LEVEL component message': counts per level and per component, verbatim error list, busiest component (alpha"
+      },
+      {
+        "name": "text_metrics",
+        "title": "المقاييس النصية",
+        "description": "Deterministic text metrics with pinned definitions: words = \\w+ matches, sentences = segments ending in . ! ? ؟, chars = non-whitespace, avg word length rounded"
+      },
+      {
+        "name": "doc_compare",
+        "title": "مقارنة الوثائق والإعدادات",
+        "description": "Deterministic comparison of two key/value documents: added (in B only), removed (in A only), changed (both with different values after JSON-normalization); list"
+      },
+      {
+        "name": "schema_copy",
+        "title": "تحويل مخططات البيانات",
+        "description": "Deterministic schema transformation with declared rules: drop first, then rename, then type-map; field order preserved; fields without a rule pass through uncha"
+      }
+    ],
+    "capabilities_error": null,
+    "benchmark": {
+      "overall": {
+        "pass": 41,
+        "total": 41,
+        "pass_rate": 100.0
+      },
+      "per_family": [
+        {
+          "family": "code_review",
+          "env": "files",
+          "pass": 3,
+          "total": 3,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "composite",
+          "env": "multi",
+          "pass": 1,
+          "total": 1,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "data_analysis",
+          "env": "data_tables",
+          "pass": 3,
+          "total": 3,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "doc_compare",
+          "env": "data_tables",
+          "pass": 3,
+          "total": 3,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "formula",
+          "env": "files",
+          "pass": 1,
+          "total": 1,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "git",
+          "env": "git_repo",
+          "pass": 1,
+          "total": 1,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "graph",
+          "env": "data_tables",
+          "pass": 2,
+          "total": 2,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "integrations",
+          "env": "git_repo",
+          "pass": 1,
+          "total": 1,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "learning",
+          "env": "files",
+          "pass": 1,
+          "total": 1,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "log_analysis",
+          "env": "ops_logs",
+          "pass": 3,
+          "total": 3,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "multilang",
+          "env": "files",
+          "pass": 2,
+          "total": 2,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "planning",
+          "env": "data_tables",
+          "pass": 2,
+          "total": 2,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "reporting",
+          "env": "ops_logs",
+          "pass": 2,
+          "total": 2,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "repository",
+          "env": "git_repo",
+          "pass": 1,
+          "total": 1,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "reverse_engineering",
+          "env": "files",
+          "pass": 1,
+          "total": 1,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "scheduling",
+          "env": "data_tables",
+          "pass": 3,
+          "total": 3,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "schema_copy",
+          "env": "data_tables",
+          "pass": 3,
+          "total": 3,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "search",
+          "env": "files",
+          "pass": 2,
+          "total": 2,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "terminal",
+          "env": "files",
+          "pass": 2,
+          "total": 2,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "text_metrics",
+          "env": "files",
+          "pass": 3,
+          "total": 3,
+          "pass_rate": 100.0
+        },
+        {
+          "family": "threads",
+          "env": "data_tables",
+          "pass": 1,
+          "total": 1,
+          "pass_rate": 100.0
+        }
+      ]
+    },
+    "behavior": {
+      "unknown_policy": "الطلب خارج النطاق يعلن المجهول مع أقرب ثلاث قدرات مسجلة — لا اختراع ولا رفض صامت",
+      "evidence_gate": "كل جواب مقبول يحمل سلسلة أدلة بمصادرها؛ حقيقة بلا مصدر تُرفض آلياً",
+      "report_schema": "agentx-report/1",
+      "determinism_sha256": "ae2a2ad55895624b238b76fb4f47c200563085c50aba0653ed6ae0a5a35eadc5",
+      "verification": "كل مخطط يُقبَل فقط بعد اجتياز المدقق المستقل للمسألة، مع حلقة مراجعة ذاتية للإعادة"
+    },
+    "limits": {
+      "out_of_scope": "لا توليد إبداعياً حراً ولا تنبؤاً ولا ترجمة خارج العائلات المسجلة — تعلن المجهول",
+      "families_without_line": [],
+      "environments": [
+        "files",
+        "git_repo",
+        "data_tables",
+        "ops_logs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "schema": "agentx-report/1",
+  "schema_version": "1.0.0",
+  "kind": "benchmark",
+  "created_utc": "2026-12-16T00:46:14+00:00",
+  "payload_sha256": "55995818158570a38559fcc8772dc384671d81c3ed1c786499dccf49443b82a4",
+  "meta": {},
+  "payload": {
+    "suite": "unified_benchmark",
+    "environments": [
+      "files",
+      "git_repo",
+      "data_tables",
+      "ops_logs"
+    ],
+    "overall": {
+      "pass": 41,
+      "total": 41,
+      "pass_rate": 100.0
+    },
+    "families_with_line": 21,
+    "families_without_line": [],
+    "per_family": [
+      {
+        "family": "code_review",
+        "env": "files",
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "composite",
+        "env": "multi",
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "data_analysis",
+        "env": "data_tables",
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "doc_compare",
+        "env": "data_tables",
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "formula",
+        "env": "files",
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "git",
+        "env": "git_repo",
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "graph",
+        "env": "data_tables",
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "integrations",
+        "env": "git_repo",
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "learning",
+        "env": "files",
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "log_analysis",
+        "env": "ops_logs",
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "multilang",
+        "env": "files",
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "planning",
+        "env": "data_tables",
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "reporting",
+        "env": "ops_logs",
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "repository",
+        "env": "git_repo",
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "reverse_engineering",
+        "env": "files",
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "scheduling",
+        "env": "data_tables",
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "schema_copy",
+        "env": "data_tables",
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "search",
+        "env": "files",
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "terminal",
+        "env": "files",
+        "pass": 2,
+        "total": 2,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "text_metrics",
+        "env": "files",
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      {
+        "family": "threads",
+        "env": "data_tables",
+        "pass": 1,
+        "total": 1,
+        "pass_rate": 100.0
+      }
+    ],
+    "per_env": [
+      {
+        "env": "files",
+        "pass": 15,
+        "total": 15,
+        "pass_rate": 100.0
+      },
+      {
+        "env": "git_repo",
+        "pass": 3,
+        "total": 3,
+        "pass_rate": 100.0
+      },
+      {
+        "env": "data_tables",
+        "pass": 17,
+        "total": 17,
+        "pass_rate": 100.0
+      },
+      {
+        "env": "ops_logs",
+        "pass": 5,
+        "total": 5,
+        "pass_rate": 100.0
+      }
+    ],
+    "multi_env_chains": [
+      {
+        "case_id": "P13",
+        "pass": true
+      }
+    ],
+    "rows": [
+      {
+        "case_id": "P01",
+        "family": "graph",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 27.7
+      },
+      {
+        "case_id": "P02",
+        "family": "planning",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 20.5
+      },
+      {
+        "case_id": "P03",
+        "family": "reporting",
+        "env": "ops_logs",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 14,
+        "ms": 19.4
+      },
+      {
+        "case_id": "P04",
+        "family": "reverse_engineering",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.8
+      },
+      {
+        "case_id": "P05",
+        "family": "search",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 13,
+        "ms": 0.5
+      },
+      {
+        "case_id": "P06",
+        "family": "learning",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.3
+      },
+      {
+        "case_id": "P07",
+        "family": "multilang",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 1.6
+      },
+      {
+        "case_id": "P08",
+        "family": "repository",
+        "env": "git_repo",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.4
+      },
+      {
+        "case_id": "P09",
+        "family": "terminal",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 13,
+        "ms": 2.9
+      },
+      {
+        "case_id": "P10",
+        "family": "threads",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 13,
+        "ms": 44.1
+      },
+      {
+        "case_id": "P11",
+        "family": "formula",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 515.4
+      },
+      {
+        "case_id": "P12",
+        "family": "git",
+        "env": "git_repo",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 18,
+        "ms": 23.8
+      },
+      {
+        "case_id": "P13",
+        "family": "composite",
+        "env": "multi",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 47,
+        "ms": 40.9
+      },
+      {
+        "case_id": "W01",
+        "family": "data_analysis",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.5
+      },
+      {
+        "case_id": "W02",
+        "family": "code_review",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.6
+      },
+      {
+        "case_id": "W03",
+        "family": "scheduling",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 14,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W04",
+        "family": "log_analysis",
+        "env": "ops_logs",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W05",
+        "family": "text_metrics",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W06",
+        "family": "doc_compare",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W07",
+        "family": "schema_copy",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.3
+      },
+      {
+        "case_id": "V01",
+        "family": "graph",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 22.2
+      },
+      {
+        "case_id": "V02",
+        "family": "planning",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 23.6
+      },
+      {
+        "case_id": "V03",
+        "family": "reporting",
+        "env": "ops_logs",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 14,
+        "ms": 31.8
+      },
+      {
+        "case_id": "V04",
+        "family": "multilang",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 1.1
+      },
+      {
+        "case_id": "V05",
+        "family": "search",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 1.1
+      },
+      {
+        "case_id": "V06",
+        "family": "terminal",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 16,
+        "ms": 7.9
+      },
+      {
+        "case_id": "W08",
+        "family": "data_analysis",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W09",
+        "family": "code_review",
+        "env": "files",
+        "pass": true,
+        "rounds": 3,
+        "evidence": 32,
+        "ms": 1.1
+      },
+      {
+        "case_id": "W10",
+        "family": "scheduling",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W11",
+        "family": "log_analysis",
+        "env": "ops_logs",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W12",
+        "family": "text_metrics",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.3
+      },
+      {
+        "case_id": "W13",
+        "family": "doc_compare",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.3
+      },
+      {
+        "case_id": "W14",
+        "family": "schema_copy",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.3
+      },
+      {
+        "case_id": "W15",
+        "family": "data_analysis",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.3
+      },
+      {
+        "case_id": "W16",
+        "family": "code_review",
+        "env": "files",
+        "pass": true,
+        "rounds": 2,
+        "evidence": 12,
+        "ms": 0.7
+      },
+      {
+        "case_id": "W17",
+        "family": "scheduling",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 14,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W18",
+        "family": "log_analysis",
+        "env": "ops_logs",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.3
+      },
+      {
+        "case_id": "W19",
+        "family": "text_metrics",
+        "env": "files",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.3
+      },
+      {
+        "case_id": "W20",
+        "family": "doc_compare",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.4
+      },
+      {
+        "case_id": "W21",
+        "family": "schema_copy",
+        "env": "data_tables",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 11,
+        "ms": 0.3
+      },
+      {
+        "case_id": "B-INT",
+        "family": "integrations",
+        "env": "git_repo",
+        "pass": true,
+        "rounds": 1,
+        "evidence": 12,
+        "ms": 0.4
+      }
+    ]
+  }
+}
