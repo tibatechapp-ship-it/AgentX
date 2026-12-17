@@ -64,17 +64,27 @@ class VerifyResult:
 
 
 class SecureChannel:
-    """طرف مُوقِّع: يرقّم رسائله تسلسلياً ويوقعها — repr لا يكشف المفتاح."""
+    """طرف مُوقِّع: يرقّم رسائله تسلسلياً ويوقعها — repr لا يكشف المفتاح.
+
+    تدوير المفتاح (v1.2.0 D1): `rotate(new_secret)` يعيد طرفاً جديداً
+    بنفس المرسل/النطاق ويكمل التسلسل من حيث انتهى القديم — فلا فجوة
+    ترتيب عند المستقبِل، ورسائل المفتاح القديم تُرفض mac_mismatch تلقائياً
+    لأن الـmac مرتبط بالمفتاح. مخطط الغلاف لا يتغير.
+    """
 
     def __init__(self, secret: bytes, sender: str = "default",
-                 namespace: str = NAMESPACE_DEFAULT) -> None:
+                 namespace: str = NAMESPACE_DEFAULT,
+                 initial_seq: int = 0) -> None:
         if not isinstance(secret, bytes) or \
                 len(secret) < MIN_SECRET_BYTES:
             raise ValueError("سر القناة غير صالح (bytes >= 32 بايت)")
+        if not isinstance(initial_seq, int) or isinstance(initial_seq, bool) \
+                or initial_seq < 0:
+            raise ValueError("initial_seq يجب أن يكون عدداً صحيحاً >= 0")
         self._key = derive_key(secret, namespace)
         self.sender = sender
         self.namespace = namespace
-        self._seq = 0
+        self._seq = initial_seq
 
     def __repr__(self) -> str:  # المفتاح لا يظهر أبداً
         return (f"SecureChannel(sender={self.sender!r}, "
@@ -100,15 +110,36 @@ class SecureChannel:
     def seq(self) -> int:
         return self._seq
 
+    def rotate(self, new_secret: bytes) -> "SecureChannel":
+        """تدوير المفتاح: طرف جديد بمفتاح مُشتق من سر جديد، نفس المرسل
+        والنطاق، والتسلسل يكمل بلا فجوة — انقطاع المفتاح لا يقطع القناة."""
+        return SecureChannel(new_secret, sender=self.sender,
+                             namespace=self.namespace,
+                             initial_seq=self._seq)
+
 
 class SecureInbox:
-    """مُستقبِل يتحقق من التغليف + الإعادة + الترتيب لكل مرسل على حدة."""
+    """مُستقبِل يتحقق من التغليف + الإعادة + الترتيب لكل مرسل على حدة.
+
+    تدوير المفتاح (v1.2.0 D1): `rotate(new_secret)` يعيد مُستقبِلاً جديداً
+    حامل آخر تسلسل مستلم من كل مرسل — فلا فجوة ترتيب بعد التدوير.
+    قاعدة التشغيل: جفِّف رسائل المفتاح القديم العالقة إلى المُستقبِل
+    القديم أولاً، ثم دوِّر المُستقبِل والمُوقِّع معاً.
+    """
 
     def __init__(self, secret: bytes,
-                 namespace: str = NAMESPACE_DEFAULT) -> None:
+                 namespace: str = NAMESPACE_DEFAULT,
+                 initial_last: Optional[Dict[str, int]] = None) -> None:
         self._key = derive_key(secret, namespace)
         self.namespace = namespace
         self._last: Dict[str, int] = {}
+        if initial_last:
+            for s, v in initial_last.items():
+                if not isinstance(s, str) or not isinstance(v, int) \
+                        or isinstance(v, bool) or v < 0:
+                    raise ValueError("initial_last يجب أن يكون قاموس "
+                                     "مرسل->تسلسل صحيح >= 0")
+                self._last[s] = v
 
     def __repr__(self) -> str:
         return (f"SecureInbox(senders={sorted(self._last)}, key=***)")
@@ -146,3 +177,9 @@ class SecureInbox:
 
     def last_seq(self, sender: str) -> int:
         return self._last.get(sender, 0)
+
+    def rotate(self, new_secret: bytes) -> "SecureInbox":
+        """تدوير مفتاح المُستقبِل مع حمل آخر تسلسل لكل مرسل — الجانبان
+        (موقِّع ومُستقبِل) يُدوَّران معاً بعد تصريف العالق."""
+        return SecureInbox(new_secret, namespace=self.namespace,
+                           initial_last=dict(self._last))

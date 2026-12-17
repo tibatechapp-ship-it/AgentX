@@ -126,7 +126,13 @@ class _GuardedPlan:
 
 
 class _GuardedFamily:
-    """عائلة مُراقبة: ترشيحها مشروط بـ allow() ومخططاتها مُغلَّفة."""
+    """عائلة مُراقبة: ترشيحها مشروط بـ allow() ومخططاتها مُغلَّفة.
+
+    دفاع عمقي: plans() تعيد [] أيضاً عندما تكون الدائرة مفتوحة الآن —
+    فمحرك المقفل يحسب الترشيح مرة واحدة في بداية solve، وقد تُفتح الدائرة
+    لاحقاً داخل الـsolve نفسه؛ الحجب هنا يضمن ألا يُنفذ مخطط جديد لعائلة
+    معزولة حتى لو بقي في قائمة الترشيح القديمة.
+    """
 
     __slots__ = ("_inner", "_breaker")
 
@@ -138,6 +144,8 @@ class _GuardedFamily:
         return getattr(self._inner, item)
 
     def plans(self, ctx: Any) -> List[Any]:
+        if not self._breaker.allow(self._inner.name):
+            return []
         return [_GuardedPlan(p, self._inner.name, self._breaker)
                 for p in self._inner.plans(ctx)]
 

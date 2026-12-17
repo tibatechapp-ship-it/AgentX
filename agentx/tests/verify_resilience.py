@@ -186,6 +186,38 @@ check("R10 الوحدات الثلاث تستورد نظيفاً بلا site-pac
       p.returncode == 0 and "CLEAN" in p.stdout,
       (p.stderr.strip().splitlines() or [""])[-1][:60])
 
+# ---------- R11 (v1.2.0 C3): عزل الدائرة عند حدود التنفيذ داخل solve ----------
+from agentx.core.resilience import _GuardedFamily  # noqa: E402
+fam11 = ScriptedFamily(n_schemas=3)
+fam11.script = ["fail"]
+breaker11 = CircuitBreaker(failure_threshold=2, cooldown_solves=2)
+reg11 = GuardedRegistry(default_registry(), breaker11)
+reg11.families.append(_GuardedFamily(fam11, breaker11))
+eng11 = ReasoningEngine(registry=reg11, memory=MemorySystem())
+sol11 = eng11.solve(_boom_problem("R11"))
+check("R11 فتح الدائرة داخل solve يحجب مخططات العائلة المعزولة فوراً",
+      breaker11.state("flaky") == OPEN and fam11._calls == 2
+      and not sol11.success,
+      f"state={breaker11.state('flaky')} executions={fam11._calls}")
+
+# ---------- R12 (v1.2.0 D1): تدوير مفتاح القناة بلا فجوة تسلسلية ----------
+chA = SecureChannel(b"r" * 32, sender="rot")
+inboxA = SecureInbox(b"r" * 32)
+inboxA.receive(chA.sign({"step": 1}))
+inboxA.receive(chA.sign({"step": 2}))
+stale = chA.sign({"step": 3})            # آخر رسالة بالمفتاح القديم (عالقة)
+drained = inboxA.receive(stale)          # قاعدة التصريف: قبولها قبل التدوير
+chB = chA.rotate(b"n" * 32)              # تدوير الموقِّع: مفتاح جديد، seq مكمل
+inboxB = inboxA.rotate(b"n" * 32)        # تدوير المستقبِل: يحمل آخر تسلسل
+fresh = chB.sign({"step": 4})            # الرسالة الأولى بعد التدوير seq=4
+r12 = inboxB.receive(fresh)
+check("R12 تدوير المفتاح يكمل التسلسل ويرفض رسائل المفتاح القديم",
+      drained.ok and chB.seq == 4 and r12.ok and r12.seq == 4
+      and inboxB.receive(stale).reason == REASON_MAC
+      and inboxB.last_seq("rot") == 4,
+      f"drained={drained.ok} seq={chB.seq} fresh={r12.ok} "
+      f"stale={inboxB.receive(stale).reason}")
+
 # ---------- الخلاصة ----------
 print(f"\nالنتيجة: {len(PASS)} ناجح، {len(FAIL)} فاشل")
 sys.exit(1 if FAIL else 0)

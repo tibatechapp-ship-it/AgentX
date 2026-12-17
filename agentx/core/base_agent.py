@@ -16,9 +16,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
+from agentx import __version__ as VERSION  # مصدر الإصدار الواحد (v1.2.0 C1)
+
 HEALTH_SCHEMA = "agentx-health/1"
-VERSION = "1.1.0"
 STATUSES = ("ok", "degraded", "down")
+_STATUS_RANK = {"ok": 0, "degraded": 1, "down": 2}
 
 
 @dataclass
@@ -59,8 +61,13 @@ class BaseAgent(abc.ABC):
         checks = {k: CheckResult(ok, detail)
                   for k, (ok, detail)
                   in sorted(self.health_checks().items())}
-        status = "ok" if all(c.ok for c in checks.values()) \
-            else "degraded"
+        failed = sum(1 for c in checks.values() if not c.ok)
+        if not failed:
+            status = "ok"
+        elif failed == len(checks) and checks:
+            status = "down"      # كل الفحوص فاشلة — العامل لا يخدم أصلاً
+        else:
+            status = "degraded"  # فشل جزئي — يخدم بقدرات ناقصة
         return HealthReport(self.name, status, self.version, checks)
 
     def describe(self) -> Dict[str, Any]:
@@ -103,10 +110,11 @@ class HealthChecker:
 
     def run(self) -> Dict[str, Any]:
         reports = [a.health().as_dict() for a in self.agents]
+        # الإجمالي أسوأ حالة وكلاء (v1.2.0 C2): down يسحب الإجمالي إلى down
         overall = "ok"
         for r in reports:
-            if r["status"] == "degraded":
-                overall = "degraded"
+            if _STATUS_RANK[r["status"]] > _STATUS_RANK[overall]:
+                overall = r["status"]
         return {"schema": HEALTH_SCHEMA, "version": VERSION,
                 "overall": overall, "agents_count": len(reports),
                 "agents": reports}

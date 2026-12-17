@@ -2,7 +2,7 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "regression_gate",
-  "created_utc": "2026-12-16T02:54:41+00:00",
+  "created_utc": "2026-12-17T00:28:19+00:00",
   "payload_sha256": "019bf5e08900154db0cb8a0e86db38950d49195d7cc87f0240f1c13d13105ac7",
   "meta": {
     "rule": "any metric regression beyond the declared tolerance blocks merge even if unit tests pass"

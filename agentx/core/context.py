@@ -240,6 +240,8 @@ class TaskContext:
     # ------------------------------------------------------------ execution
     def run_shell(self, cmd: str, cwd: Optional[str] = None,
                   timeout: int = 30):
+        # حدود التنفيذ تُفحص حتى مع cwd=None (v1.2.0 C4): المجلد الموروث
+        # من العملية يخضع لـ allowed_roots إن ضُبطت، لا يعبرها بصمت.
         if cwd is not None:
             rp = os.path.realpath(cwd)
             home = os.path.expanduser("~")
@@ -247,15 +249,17 @@ class TaskContext:
                 return 126, "", (f"refused: shell cwd escapes the workspace "
                                  f"({rp}) — declare a fixture_root inside "
                                  f"a working directory")
-            allowed = (self.data or {}).get("allowed_roots")
-            if allowed:
-                ok = any(
-                    rp == os.path.realpath(a)
-                    or rp.startswith(os.path.realpath(a) + os.sep)
-                    for a in allowed)
-                if not ok:
-                    return 126, "", ("refused: cwd outside allowed_roots "
-                                     f"({rp})")
+        else:
+            rp = os.path.realpath(os.getcwd())
+        allowed = (self.data or {}).get("allowed_roots")
+        if allowed:
+            ok = any(
+                rp == os.path.realpath(a)
+                or rp.startswith(os.path.realpath(a) + os.sep)
+                for a in allowed)
+            if not ok:
+                return 126, "", ("refused: cwd outside allowed_roots "
+                                 f"({rp})")
         try:
             p = subprocess.run(["bash", "-c", cmd], cwd=cwd,
                                capture_output=True, text=True, timeout=timeout)

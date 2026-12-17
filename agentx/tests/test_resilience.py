@@ -19,8 +19,13 @@ class ScriptedFamily(Family):
     title = "عائلة القياس"
     keywords = ("boom", "blast")
 
+    def __init__(self, n_schemas: int = 1):
+        self.n_schemas = n_schemas
+        super().__init__()
+
     def install(self):
         self._calls = 0
+        n = getattr(self, "n_schemas", 1)
 
         def step(c, art):
             self._calls += 1
@@ -31,9 +36,11 @@ class ScriptedFamily(Family):
             art.ok = True
             art.answer = {"n": self._calls}
 
-        self.schemas = [Schema("FLK-1", "scripted plan",
-                               build=lambda c: Plan(
-                                   "flk", "FLK-1", self.name, [step]))]
+        self.schemas = [Schema(f"FLK-{i}", "scripted plan",
+                               build=lambda c, i=i: Plan(
+                                   f"flk-{i}", f"FLK-{i}", self.name,
+                                   [step]))
+                        for i in range(1, n + 1)]
 
     def shape_hint(self, data):
         return isinstance(data, dict) and data.get("flaky") is True
@@ -58,7 +65,8 @@ def _guarded(script, threshold=3, cooldown=2):
 
 
 class _Wrap:
-    """غلاف خفيف يجعل العائلة الاصطناعية عضواً في السجل المحمي."""
+    """غلاف خفيف يجعل العائلة الاصطناعية عضواً في السجل المحمي — بمرآة
+    حارس حدود التنفيذ نفسه (حجب المخططات عندما تكون الدائرة مفتوحة)."""
     def __init__(self, inner, breaker):
         self._inner, self._breaker = inner, breaker
 
@@ -67,6 +75,8 @@ class _Wrap:
 
     def plans(self, ctx):
         from agentx.core.resilience import _GuardedPlan
+        if not self._breaker.allow(self._inner.name):
+            return []
         return [_GuardedPlan(p, self._inner.name, self._breaker)
                 for p in self._inner.plans(ctx)]
 
@@ -155,6 +165,37 @@ class TestCircuitBreaker(unittest.TestCase):
             CircuitBreaker(failure_threshold=0)
         with self.assertRaises(ValueError):
             CircuitBreaker(cooldown_solves=0)
+
+    def test_open_circuit_blocks_plans_mid_solve(self):
+        """v1.2.0 C3: فتح الدائرة داخل solve واحد يحجب المخططات اللاحقة
+        للعائلة المعزولة حتى لو بقي اسمها في ترشيح بداية الـsolve."""
+        fam = ScriptedFamily(n_schemas=3)
+        fam.script = ["fail"]
+        breaker = CircuitBreaker(failure_threshold=2, cooldown_solves=2)
+        reg = GuardedRegistry(default_registry(), breaker)
+        reg.families.append(_Wrap(fam, breaker))
+        eng = ReasoningEngine(registry=reg, memory=MemorySystem())
+        sol = eng.solve(_boom_problem("CB-MID"))
+        self.assertEqual(breaker.state("flaky"), OPEN)
+        # فشلان فقط وصل التنفيذ: المخطط الثالث حُجب بعد فتح الدائرة
+        self.assertEqual(fam._calls, 2)
+        self.assertFalse(sol.success)
+
+    def test_guarded_family_plans_empty_when_open(self):
+        """v1.2.0 C3: _GuardedFamily نفسها تعيد [] على دائرة مفتوحة."""
+        from agentx.core.context import TaskContext
+        from agentx.core.resilience import _GuardedFamily
+        breaker = CircuitBreaker(failure_threshold=2, cooldown_solves=2)
+        fam = ScriptedFamily()
+        fam.script = ["fail"]
+        gf = _GuardedFamily(fam, breaker)
+        ctx = TaskContext({"id": "CB-G", "text": "boom blast",
+                           "data": {}}, [], MemorySystem(), None)
+        self.assertEqual(len(gf.plans(ctx)), 1)     # closed → عادية
+        breaker.record_failure("flaky")
+        breaker.record_failure("flaky")
+        self.assertEqual(gf.plans(ctx), [])         # open → حجب حدودي
+        self.assertEqual(breaker.state("flaky"), OPEN)
 
 
 if __name__ == "__main__":

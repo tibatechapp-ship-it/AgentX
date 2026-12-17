@@ -9,10 +9,10 @@
 Python ≥ 3.10, zero runtime dependencies. Everything runs from the repo root:
 
 ```bash
-python3 main.py selftest                 # 121 unit tests
+python3 main.py selftest                 # 139 unit tests
 python3 -m agentx.tests.run_textual      # 8/8 unseen textual tasks
-python3 agentx/tests/verify_security.py  # 8/8 security checks
-python3 agentx/tests/verify_resilience.py # 10/10 resilience checks
+python3 agentx/tests/verify_security.py  # 9/9 security checks
+python3 agentx/tests/verify_resilience.py # 12/12 resilience checks
 bash scripts/ci.sh                       # full 14-stage CI gate
 ```
 
@@ -20,10 +20,10 @@ bash scripts/ci.sh                       # full 14-stage CI gate
 
 A contribution is accepted only if **all** of these stay green, with no metric regressing beyond the declared tolerance (1% on benchmarks):
 
-- `main.py selftest` — 121/121 (or more, if you added tests)
+- `main.py selftest` — 139/139 (or more, if you added tests)
 - `run_textual` — 8/8
-- `verify_security.py` — 8/8
-- `verify_resilience.py` — 10/10
+- `verify_security.py` — 9/9
+- `verify_resilience.py` — 12/12
 
 Security fixes must include a regression check added to the relevant suite.
 
@@ -47,7 +47,7 @@ Do **not** open a public issue for exploitable findings. Use a private security 
 
 ### بوابة الأخضر (غير قابلة للتفاوض)
 
-يُقبل الإرسال فقط إذا بقي كل الاختبارات خضراء: 121/121 للوحدة، و8/8 للنصية، و8/8 للأمنية، و10/10 للمرونة، وبلا انحدار معياري فوق 1%. إصلاح أي ثغرة أمنية أو مرونية يرافقه اختبار انحدار جديد في المجموعة المناسبة.
+يُقبل الإرسال فقط إذا بقي كل الاختبارات خضراء: 139/139 للوحدة، و8/8 للنصية، و9/9 للأمنية، و12/12 للمرونة، وبلا انحدار معياري فوق 1%. إصلاح أي ثغرة أمنية أو مرونية يرافقه اختبار انحدار جديد في المجموعة المناسبة.
 
 ### الالتزامات
 

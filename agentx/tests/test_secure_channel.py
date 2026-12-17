@@ -110,6 +110,48 @@ class TestSecureChannel(unittest.TestCase):
             ch.sign({"blob": "a" * 1_100_000})
         self.assertEqual(str(cm.exception), REASON_SIZE)
 
+    # ---------------- v1.2.0 D1: تدوير المفتاح بلا فجوة تسلسلية ----------------
+    def test_rotation_continues_seq_without_gap(self):
+        ch1, inbox1 = self._pair()
+        self.assertTrue(inbox1.receive(ch1.sign({"n": 1})).ok)
+        self.assertTrue(inbox1.receive(ch1.sign({"n": 2})).ok)
+        ch2 = ch1.rotate(b"n" * 32)                 # مفتاح جديد، تسلسل مكمل
+        self.assertEqual(ch2.seq, 2)
+        self.assertEqual(ch2.sender, ch1.sender)
+        inbox2 = inbox1.rotate(b"n" * 32)           # المستقبِل يحمل آخر تسلسل
+        self.assertEqual(inbox2.last_seq("bridge"), 2)
+        res = inbox2.receive(ch2.sign({"n": 3}))
+        self.assertTrue(res.ok, res.reason)         # seq=3 مباشرة بلا فجوة
+        self.assertEqual(res.seq, 3)
+        self.assertEqual(inbox2.last_seq("bridge"), 3)
+
+    def test_old_key_messages_rejected_after_rotation(self):
+        ch1, inbox1 = self._pair()
+        stale = ch1.sign({"n": 1})                  # وقّع بالمفتاح القديم
+        ch2 = ch1.rotate(b"n" * 32)
+        inbox2 = inbox1.rotate(b"n" * 32)
+        self.assertEqual(inbox2.receive(stale).reason, REASON_MAC)
+        # وقبل التدوير كانت تُقبل على المستقبِل القديم (قاعدة التصريف)
+        self.assertTrue(inbox1.receive(stale).ok)
+
+    def test_initial_last_validated(self):
+        with self.assertRaises(ValueError):
+            SecureInbox(KEY, initial_last={"a": -1})
+        with self.assertRaises(ValueError):
+            SecureInbox(KEY, initial_last={"a": True})
+        with self.assertRaises(ValueError):
+            SecureInbox(KEY, initial_last={3: 1})
+        inbox = SecureInbox(KEY, initial_last={"a": 5})
+        self.assertEqual(inbox.last_seq("a"), 5)
+        self.assertEqual(inbox.last_seq("b"), 0)
+
+    def test_initial_seq_validated(self):
+        with self.assertRaises(ValueError):
+            SecureChannel(KEY, initial_seq=-1)
+        with self.assertRaises(ValueError):
+            SecureChannel(KEY, initial_seq=True)    # bool ليس تسلسلاً
+        self.assertEqual(SecureChannel(KEY, initial_seq=7).seq, 7)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

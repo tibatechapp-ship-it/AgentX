@@ -14,7 +14,7 @@ from agentx.families import default_registry
 
 
 class _HollowFamily(Family):
-    """عائلة فاسدة البنية قصداً: بلا قواعد ولا مخططات."""
+    """عائلة فاسدة البنية قصداً: بلا قواعد ولا مخططات ولا كلمات."""
     name = "hollow"
     title = ""
     keywords = ()
@@ -22,6 +22,17 @@ class _HollowFamily(Family):
     def install(self):
         self.rules = []
         self.schemas = []
+
+
+class _PartialFamily(Family):
+    """عائلة ناقصة قصداً: مخططات موجودة والبقية مفقودة → degraded."""
+    name = "partial"
+    title = ""
+    keywords = ("zzz-partial-marker",)
+
+    def install(self):
+        self.rules = []
+        self.schemas = [object()]
 
 
 class TestBaseAgent(unittest.TestCase):
@@ -33,11 +44,48 @@ class TestBaseAgent(unittest.TestCase):
             self.assertEqual(a.health().status, "ok",
                              f"{a.name}: {a.health().as_dict()}")
 
-    def test_degraded_when_structure_broken(self):
+    def test_down_when_structure_fully_broken(self):
+        """v1.2.0 C2: فشل كل الفحوص = down (الحالة كانت ميتة سابقاً)."""
         rep = FamilyAgentAdapter(_HollowFamily()).health()
-        self.assertEqual(rep.status, "degraded")
+        self.assertEqual(rep.status, "down")
         self.assertFalse(rep.checks["rules_present"].ok)
         self.assertFalse(rep.checks["schemas_present"].ok)
+
+    def test_degraded_when_structure_partially_broken(self):
+        rep = FamilyAgentAdapter(_PartialFamily()).health()
+        self.assertEqual(rep.status, "degraded")
+        self.assertTrue(rep.checks["schemas_present"].ok)
+        self.assertFalse(rep.checks["rules_present"].ok)
+
+    def test_overall_aggregates_worst_status(self):
+        """v1.2.0 C2: down يسحب الإجمالي إلى down، وdegraded إلى degraded."""
+        from agentx.families.graph import GraphFamily
+        checker = HealthChecker([
+            FamilyAgentAdapter(_PartialFamily()),
+            FamilyAgentAdapter(GraphFamily()),
+        ])
+        self.assertEqual(checker.run()["overall"], "degraded")
+        checker2 = HealthChecker([
+            FamilyAgentAdapter(_HollowFamily()),
+            FamilyAgentAdapter(_PartialFamily()),
+            FamilyAgentAdapter(GraphFamily()),
+        ])
+        self.assertEqual(checker2.run()["overall"], "down")
+
+    def test_version_single_source(self):
+        """v1.2.0 C1: نسخة الحزمة من مصدر واحد — __init__ ↔ pyproject ↔
+        تقرير الصحة؛ ونسخة المحرك الثابتة عقد منفصل لا يتبع الحزمة."""
+        import re
+        from pathlib import Path
+        import agentx
+        from agentx.core import base_agent
+        root = Path(__file__).resolve().parents[2]
+        py = (root / "pyproject.toml").read_text(encoding="utf-8")
+        m = re.search(r'^version\s*=\s*"([^"]+)"', py, re.M)
+        self.assertEqual(agentx.__version__, m.group(1))
+        self.assertEqual(base_agent.VERSION, agentx.__version__)
+        from agentx.core.engine import ReasoningEngine
+        self.assertEqual(ReasoningEngine.VERSION, "1.0.0")  # عقد مقفل
 
     def test_capabilities_and_describe(self):
         from agentx.families.graph import GraphFamily

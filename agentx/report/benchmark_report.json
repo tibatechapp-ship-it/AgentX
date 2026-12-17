@@ -2,8 +2,8 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "benchmark",
-  "created_utc": "2026-12-16T02:54:42+00:00",
-  "payload_sha256": "db31fa3ef4103dcc090a20a9c2f7933bb03d2e1fe49c27d25c24eb2f2c7d73c5",
+  "created_utc": "2026-12-17T00:28:19+00:00",
+  "payload_sha256": "e6541434e64e328f5efc65a74f47bf5183834b62747f74b65c8e5a465786e47b",
   "meta": {},
   "payload": {
     "suite": "unified_benchmark",
@@ -209,7 +209,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 11,
-        "ms": 25.9
+        "ms": 26.2
       },
       {
         "case_id": "P02",
@@ -218,7 +218,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 12,
-        "ms": 18.8
+        "ms": 19.5
       },
       {
         "case_id": "P03",
@@ -227,7 +227,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 14,
-        "ms": 19.5
+        "ms": 18.5
       },
       {
         "case_id": "P04",
@@ -263,7 +263,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 11,
-        "ms": 1.5
+        "ms": 1.6
       },
       {
         "case_id": "P08",
@@ -281,7 +281,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 13,
-        "ms": 2.9
+        "ms": 2.8
       },
       {
         "case_id": "P10",
@@ -290,7 +290,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 13,
-        "ms": 41.5
+        "ms": 42.7
       },
       {
         "case_id": "P11",
@@ -299,7 +299,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 11,
-        "ms": 513.8
+        "ms": 512.1
       },
       {
         "case_id": "P12",
@@ -308,7 +308,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 18,
-        "ms": 21.6
+        "ms": 21.5
       },
       {
         "case_id": "P13",
@@ -317,7 +317,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 47,
-        "ms": 37.1
+        "ms": 37.8
       },
       {
         "case_id": "W01",
@@ -389,7 +389,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 11,
-        "ms": 17.9
+        "ms": 18.1
       },
       {
         "case_id": "V02",
@@ -398,7 +398,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 12,
-        "ms": 18.7
+        "ms": 18.8
       },
       {
         "case_id": "V03",
@@ -407,7 +407,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 14,
-        "ms": 18.2
+        "ms": 18.4
       },
       {
         "case_id": "V04",
@@ -443,7 +443,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 12,
-        "ms": 0.5
+        "ms": 0.4
       },
       {
         "case_id": "W09",
@@ -461,7 +461,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 11,
-        "ms": 0.4
+        "ms": 0.3
       },
       {
         "case_id": "W11",
@@ -497,7 +497,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 11,
-        "ms": 0.3
+        "ms": 0.4
       },
       {
         "case_id": "W15",
@@ -506,7 +506,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 12,
-        "ms": 0.4
+        "ms": 0.3
       },
       {
         "case_id": "W16",
@@ -551,7 +551,7 @@
         "pass": true,
         "rounds": 1,
         "evidence": 11,
-        "ms": 0.4
+        "ms": 0.3
       },
       {
         "case_id": "W21",

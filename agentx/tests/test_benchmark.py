@@ -36,10 +36,21 @@ class TestUnifiedBenchmark(unittest.TestCase):
 
 class TestRegressionGate(unittest.TestCase):
     def test_gate_green_against_frozen_reference(self):
-        freeze_reference(verbose=False)
-        payload = regression_gate(verbose=False)
-        self.assertFalse(payload["blocked"], payload["diffs"])
-        self.assertEqual(payload["tolerance_points"], TOLERANCE_POINTS)
+        # v1.2.0 C7: التجميد في مسار مؤقت — selftest لا يعيد تدوير
+        # المرجع الحقيقي. (كان يستدعي freeze_reference على المسار
+        # الحقيقي، فتفقد بوابة الانحدار في fullcheck معناها بنيوياً:
+        # مرحلة selftest تعيد التجميد قبل مرحلة regression في كل
+        # تشغيل، فلا يمكن للبوابة التقاط انحدار أي التزام إطلاقاً.)
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            ref_path = Path(tmp) / "reference_benchmark.json"
+            freeze_reference(path=ref_path, verbose=False)
+            self.assertTrue(ref_path.exists())
+            payload = regression_gate(reference_path=ref_path,
+                                      verbose=False)
+            self.assertFalse(payload["blocked"], payload["diffs"])
+            self.assertEqual(payload["tolerance_points"], TOLERANCE_POINTS)
 
     def test_compare_blocks_rate_drop(self):
         ref = {"per_family": {"git": {"pass": 1, "total": 1,

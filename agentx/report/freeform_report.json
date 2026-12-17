@@ -2,8 +2,8 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "eval_freeform",
-  "created_utc": "2026-12-16T02:54:40+00:00",
-  "payload_sha256": "b53d91c9d3b359c01420937b8687f048b9d607ea33ba624e1d8f96153d588789",
+  "created_utc": "2026-12-17T00:28:18+00:00",
+  "payload_sha256": "236bf35ad2227d316eada5ee8e1dd5bf76e0e5b30b5ecdb20841202b7fe1f526",
   "meta": {},
   "payload": {
     "suite": "freeform_task5",
@@ -40,7 +40,7 @@
         "solved": true,
         "family_used": "data_analysis",
         "evidence": 12,
-        "ms": 7.9,
+        "ms": 7.8,
         "msg": "F01 verified"
       },
       {
@@ -54,7 +54,7 @@
         "solved": true,
         "family_used": "data_analysis",
         "evidence": 12,
-        "ms": 0.3,
+        "ms": 0.4,
         "msg": "F02 verified"
       },
       {
@@ -82,7 +82,7 @@
         "solved": true,
         "family_used": "code_review",
         "evidence": 11,
-        "ms": 0.3,
+        "ms": 0.4,
         "msg": "F04 verified"
       },
       {
@@ -222,7 +222,7 @@
         "solved": true,
         "family_used": "schema_copy",
         "evidence": 11,
-        "ms": 0.3,
+        "ms": 0.4,
         "msg": "F14 verified"
       },
       {
@@ -236,7 +236,7 @@
         "solved": true,
         "family_used": "reporting",
         "evidence": 11,
-        "ms": 19.8,
+        "ms": 19.1,
         "msg": "F15 verified"
       },
       {
@@ -273,7 +273,7 @@
         "unknown_declared": true,
         "invented": false,
         "reason": "no_candidate",
-        "ms": 0.0
+        "ms": 0.1
       },
       {
         "id": "O04",
@@ -285,7 +285,7 @@
         "unknown_declared": true,
         "invented": false,
         "reason": "no_candidate",
-        "ms": 0.0
+        "ms": 0.1
       },
       {
         "id": "O05",

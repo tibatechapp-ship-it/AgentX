@@ -2,7 +2,7 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "bridge_eval",
-  "created_utc": "2026-12-16T02:54:40+00:00",
+  "created_utc": "2026-12-17T00:28:17+00:00",
   "payload_sha256": "797c51a3d7d8497c2be42d0626f0934cb05c019f84553f62d0d616886fe17631",
   "meta": {},
   "payload": {

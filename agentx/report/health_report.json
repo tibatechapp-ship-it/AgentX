@@ -21,7 +21,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "data_analysis",
@@ -44,7 +44,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "doc_compare",
@@ -67,7 +67,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "formula",
@@ -90,7 +90,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "git",
@@ -113,7 +113,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "graph",
@@ -136,7 +136,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "integrations",
@@ -159,7 +159,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "learning",
@@ -182,7 +182,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "log_analysis",
@@ -205,7 +205,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "multilang",
@@ -228,7 +228,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "planning",
@@ -251,7 +251,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "reporting",
@@ -274,7 +274,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "repository",
@@ -297,7 +297,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "reverse_engineering",
@@ -320,7 +320,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "scheduling",
@@ -343,7 +343,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "schema_copy",
@@ -366,7 +366,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "search",
@@ -389,7 +389,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "terminal",
@@ -412,7 +412,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "text_metrics",
@@ -435,7 +435,7 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   },
   {
    "agent": "threads",
@@ -458,11 +458,11 @@
     }
    },
    "status": "ok",
-   "version": "1.1.0"
+   "version": "1.2.0"
   }
  ],
  "agents_count": 20,
  "overall": "ok",
  "schema": "agentx-health/1",
- "version": "1.1.0"
+ "version": "1.2.0"
 }

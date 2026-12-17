@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Dict
 
+from agentx import __version__  # مصدر الإصدار الواحد (v1.2.0 C1)
 from agentx.capabilities import write_capabilities
 from agentx.regression import run_benchmark_clean
 from agentx.reporting import payload_of, write_report
@@ -28,17 +29,16 @@ def build_agent_card() -> Dict[str, Any]:
         cap_error = str(exc)[:160]
     bench = run_benchmark_clean()
     det_sha = None
+    det_error = None
     try:
         det = payload_of(REPORT_DIR / "determinism_report.json")
         if det.get("matched"):
             det_sha = det.get("sha_run1")
-    except Exception:  # noqa: BLE001
-        pass
+    except Exception as exc:  # noqa: BLE001 — الثغرة تُعلن لا تُبتلع (C5)
+        det_error = str(exc)[:160]
     card = {
         "agent": "AgentX",
-        "version": __import__("agentx.core.engine",
-                              fromlist=["ReasoningEngine"])
-        .ReasoningEngine.VERSION,
+        "version": __version__,
         "card_schema": "agent-card/1",
         "capabilities": [
             {"name": f["name"], "title": f["title"],
@@ -60,6 +60,7 @@ def build_agent_card() -> Dict[str, Any]:
                               "حقيقة بلا مصدر تُرفض آلياً"),
             "report_schema": "agentx-report/1",
             "determinism_sha256": det_sha,
+            "determinism_error": det_error,
             "verification": ("كل مخطط يُقبَل فقط بعد اجتياز المدقق المستقل "
                              "للمسألة، مع حلقة مراجعة ذاتية للإعادة"),
         },

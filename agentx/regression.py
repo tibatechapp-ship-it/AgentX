@@ -44,8 +44,14 @@ def run_benchmark_clean() -> Dict[str, Any]:
     return payload_of(REPORT_DIR / "benchmark_report.json")
 
 
-def freeze_reference(verbose: bool = True) -> Dict[str, Any]:
-    """تجميد اللقطة المرجعية: سطر معياري لكل عائلة + هاش الحمولة الكاملة."""
+def freeze_reference(path: Path = REFERENCE_PATH,
+                     verbose: bool = True) -> Dict[str, Any]:
+    """تجميد اللقطة المرجعية: سطر معياري لكل عائلة + هاش الحمولة الكاملة.
+
+    v1.2.0 C7: المسار قابل للحقن — الاختبارات تجمّد في ملف مؤقت فلا
+    يعيد selftest تدوير المرجع الحقيقي أبداً (كان يعيد، فتفقد بوابة
+    الانحدار في fullcheck معناها بنيوياً لأنها تقارن بلقطة عمرها ثوانٍ).
+    """
     bench = run_benchmark_clean()
     ref = {
         "tolerance_points": TOLERANCE_POINTS,
@@ -57,12 +63,12 @@ def freeze_reference(verbose: bool = True) -> Dict[str, Any]:
         "families_with_line": bench["families_with_line"],
         "benchmark_sha256": payload_sha256(bench),
     }
-    write_report(REFERENCE_PATH, "benchmark_reference", ref,
+    write_report(path, "benchmark_reference", ref,
                  meta={"command": "python3 main.py freeze — يجب إعادة "
                                   "التجميد الصريح عند أي توسعة مقصودة "
                                   "للمعيار"})
     if verbose:
-        print(f"reference frozen -> {REFERENCE_PATH.name}: "
+        print(f"reference frozen -> {Path(path).name}: "
               f"{ref['families_with_line']} family lines, "
               f"overall {ref['overall']['pass']}/{ref['overall']['total']} "
               f"({ref['overall']['pass_rate']}%)")
@@ -106,11 +112,16 @@ def compare(reference: Dict[str, Any], current: Dict[str, Any],
     return bool(diffs), diffs
 
 
-def regression_gate(verbose: bool = True) -> Dict[str, Any]:
-    """تشغيل البنشفارك والمقارنة باللقطة — التقرير يوثق كل فرق وقراره."""
+def regression_gate(reference_path: Path = REFERENCE_PATH,
+                    verbose: bool = True) -> Dict[str, Any]:
+    """تشغيل البنشفارك والمقارنة باللقطة — التقرير يوثق كل فرق وقراره.
+
+    v1.2.0 C7: مسار اللقطة قابل للحقن للاختبار بملف مؤقت؛ الافتراضي هو
+    المرجع المجمد الحقيقي الذي لا يلمسه selftest بعد الإصلاح.
+    """
     current = run_benchmark_clean()
     try:
-        ref_env = payload_of(REFERENCE_PATH)
+        ref_env = payload_of(reference_path)
         reference = ref_env
         missing = False
     except Exception as exc:  # noqa: BLE001 — لقطة مفقودة = حجب بلا مجاملة

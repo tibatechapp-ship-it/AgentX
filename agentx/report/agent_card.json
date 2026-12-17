@@ -2,12 +2,12 @@
   "schema": "agentx-report/1",
   "schema_version": "1.0.0",
   "kind": "agent_card",
-  "created_utc": "2026-12-16T02:54:42+00:00",
-  "payload_sha256": "f5d5fa91aaeaf0eba9d3faf2d58794bec1dd34759340733173c809a42c9fdf8a",
+  "created_utc": "2026-12-17T00:28:19+00:00",
+  "payload_sha256": "6c8e4a1a386dc2ab0910686ef44a1101e2791394de9d34e8aeb917e41411606a",
   "meta": {},
   "payload": {
     "agent": "AgentX",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "card_schema": "agent-card/1",
     "capabilities": [
       {
@@ -273,6 +273,7 @@
       "evidence_gate": "كل جواب مقبول يحمل سلسلة أدلة بمصادرها؛ حقيقة بلا مصدر تُرفض آلياً",
       "report_schema": "agentx-report/1",
       "determinism_sha256": "ae2a2ad55895624b238b76fb4f47c200563085c50aba0653ed6ae0a5a35eadc5",
+      "determinism_error": null,
       "verification": "كل مخطط يُقبَل فقط بعد اجتياز المدقق المستقل للمسألة، مع حلقة مراجعة ذاتية للإعادة"
     },
     "limits": {

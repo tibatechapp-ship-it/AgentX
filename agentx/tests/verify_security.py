@@ -112,6 +112,22 @@ rc6, _, err6 = ctx.run_shell("ls", cwd="/")
 check("6 run_shell يرفض الجذر /",
       rc6 == 126 and "refused" in err6, err6[:50])
 
+# ---------- 7) v1.2.0 C4: allowed_roots تُفحص حتى مع cwd=None ----------
+import tempfile as _tmp  # noqa: E402
+root_ok = _tmp.mkdtemp(prefix="agentx_ok_")
+ctx7 = TaskContext({"id": "SEC-7", "text": "تحقق",
+                    "data": {"allowed_roots": [root_ok]}}, [], None, None)
+outside = os.getcwd()
+rc7a, _, err7a = ctx7.run_shell("pwd", cwd=None)          # خارج الجذور
+os.chdir(root_ok)
+rc7b, out7b, _ = ctx7.run_shell("pwd", cwd=None)          # داخل جذر مسموح
+os.chdir(outside)
+check("7 v1.2.0 cwd=None يخضع لـ allowed_roots (رفض خارج/قبول داخل)",
+      rc7a == 126 and "refused" in err7a and rc7b == 0
+      and out7b.strip() == os.path.realpath(root_ok),
+      f"outside={rc7a} inside={rc7b}")
+shutil.rmtree(root_ok, ignore_errors=True)
+
 # ---------- الخلاصة ----------
 print(f"\nالنتيجة: {len(PASS)} ناجح، {len(FAIL)} فاشل")
 sys.exit(1 if FAIL else 0)

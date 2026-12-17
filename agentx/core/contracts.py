@@ -253,7 +253,8 @@ class Family(abc.ABC):
         for s in self.schemas:
             try:
                 ok = bool(s.applicable(ctx))
-            except Exception:
+            except Exception as exc:  # noqa: BLE001 — يُسجَّل لا يُبتلع (C5)
+                ctx.log(f"[schema:{s.id}] applicable check failed: {exc}")
                 ok = False
             if not ok:
                 continue

@@ -1,6 +1,6 @@
 """AgentX CLI — demo / families / rules / eval / selftest / intent / gates /
-freeform / integrations / bridgeeval / hybrideval / trace / fullcheck /
-health / guard."""
+freeform / bench / freeze / regression / card / integrations / bridgeeval /
+hybrideval / trace / fullcheck / health / guard."""
 from __future__ import annotations
 
 import sys

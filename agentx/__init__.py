@@ -1,6 +1,8 @@
-"""AgentX — محرك وكيل قواعدي ذاتي، ثنائي اللغة، ضد الهلوسة.
+"""AgentX — محرك وكيل قواعدي ذاتي، رباعي اللغات، ضد الهلوسة.
 
-Locked engine + family registry (single extension point) + 12 capability
-families. See README.md for the full capability map and measured results.
+Locked engine + family registry (single extension point) + 20 capability
+families + resilience (circuit breaker) + secure channel (HMAC) + unified
+BaseAgent health. See README.md for the full capability map and measured
+results.
 """
-__version__ = "1.0.0"
+__version__ = "1.2.0"
